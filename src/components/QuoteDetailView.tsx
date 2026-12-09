@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { Quote, Category, Language } from '@/data/types';
 import { uiTranslations } from '@/data/uiTranslations';
-import { getLocalizedQuotePath, getLocalizedQuoteUrl } from '@/lib/quoteSeo';
+import { getLocalizedQuotePath, getLocalizedQuoteUrl } from '@/lib/routeHelpers';
 import {
   getQuoteText,
   getQuoteTitle,
@@ -28,7 +28,7 @@ import {
   getQuoteSource,
   getQuoteTags,
   formatBookRef,
-} from '@/data/quotes';
+} from '@/lib/dataHelpers';
 import { getCategoryTitle } from '@/data/categories';
 import { useLanguage } from '@/context/LanguageContext';
 import QuoteCard from './QuoteCard';

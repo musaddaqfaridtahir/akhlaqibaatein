@@ -4,7 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Language } from '@/data/types';
 import { uiTranslations, TranslationDictionary } from '@/data/uiTranslations';
-import { getRouteLanguageFromPathname } from '@/lib/quoteSeo';
+import { getRouteLanguageFromPathname } from '@/lib/routeHelpers';
 
 export type ThemeMode = 'light' | 'dark';
 

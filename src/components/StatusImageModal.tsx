@@ -9,7 +9,7 @@ import {
   PostFormat,
 } from '@/lib/canvasGenerator';
 import { useLanguage } from '@/context/LanguageContext';
-import { getLocalizedQuoteUrl } from '@/lib/quoteSeo';
+import { getLocalizedQuoteUrl } from '@/lib/routeHelpers';
 
 interface StatusImageModalProps {
   isOpen: boolean;

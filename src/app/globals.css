@@ -50,7 +50,7 @@ body {
 /* Strict Language Typography Rules */
 html.lang-ur body,
 html.lang-ur .font-body-lang {
-  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Sans Arabic', system-ui, serif;
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', system-ui, serif;
   line-height: 2.0;
   letter-spacing: normal !important;
   word-spacing: normal !important;
@@ -68,21 +68,21 @@ html.lang-ur .font-body-lang {
 
 html.lang-ro body,
 html.lang-ro .font-body-lang {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-latin), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
   direction: ltr;
 }
 
 html.lang-en body,
 html.lang-en .font-body-lang {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-latin), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
   direction: ltr;
 }
 
 /* Nastaliq Urdu Typography Utility */
 .font-urdu {
-  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Sans Arabic', system-ui, serif;
+  font-family: var(--font-urdu), 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', system-ui, serif;
   line-height: 2.0;
   letter-spacing: normal !important;
   word-spacing: normal !important;

@@ -15,7 +15,7 @@ import {
   getArticleSummary,
   getArticleAuthor,
   getArticleReadTime,
-} from '@/data/articles';
+} from '@/lib/dataHelpers';
 import { getCategoryTitle } from '@/data/categories';
 import { useLanguage } from '@/context/LanguageContext';
 import AdSlot from './AdSlot';

@@ -59,17 +59,20 @@ export function middleware(request: NextRequest) {
     },
   });
 
-  response.cookies.set('akhlaqi_geo_pk', isPkValue, {
-    path: '/',
-    httpOnly: false,
-    sameSite: 'lax',
-  });
+  // Only write cookie if missing or changed to avoid breaking Edge CDN caching
+  if (request.cookies.get('akhlaqi_geo_pk')?.value !== isPkValue) {
+    response.cookies.set('akhlaqi_geo_pk', isPkValue, {
+      path: '/',
+      httpOnly: false,
+      sameSite: 'lax',
+    });
+  }
 
   return response;
 }
 
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|txt|xml|ico|webmanifest|json)).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|svg|webp|txt|xml|ico|webmanifest|json|woff2|woff|ttf|otf|css|js|map)).*)',
   ],
 };

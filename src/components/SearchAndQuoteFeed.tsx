@@ -14,15 +14,15 @@ import {
   getQuoteAuthor,
   getQuoteTashreeh,
   getQuoteTags,
-} from '@/data/quotes';
+} from '@/lib/dataHelpers';
 
 interface SearchAndQuoteFeedProps {
   initialQuotes: Quote[];
   excludeId?: string;
 }
 
-const INITIAL_VISIBLE_COUNT = 50;
-const LOAD_MORE_STEP = 50;
+const INITIAL_VISIBLE_COUNT = 15;
+const LOAD_MORE_STEP = 20;
 
 export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchAndQuoteFeedProps) {
   const [searchQuery, setSearchQuery] = useState('');

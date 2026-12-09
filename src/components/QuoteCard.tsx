@@ -21,11 +21,11 @@ import {
   getQuoteAmliSabaq,
   getQuoteSource,
   formatBookRef,
-} from '@/data/quotes';
+} from '@/lib/dataHelpers';
 import { getCategoryBySlug, getCategoryTitle } from '@/data/categories';
 import { uiTranslations } from '@/data/uiTranslations';
 import { useLanguage } from '@/context/LanguageContext';
-import { getLocalizedQuoteUrl } from '@/lib/quoteSeo';
+import { getLocalizedQuoteUrl } from '@/lib/routeHelpers';
 import StatusImageModal from './StatusImageModal';
 
 /**

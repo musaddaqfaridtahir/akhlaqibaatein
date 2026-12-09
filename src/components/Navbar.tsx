@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { Language } from '@/data/types';
-import { getLocalizedPath } from '@/lib/quoteSeo';
+import { getLocalizedPath } from '@/lib/routeHelpers';
 import { SHOW_SUPPORT_SECTION } from '@/config/features';
 
 export default function Navbar() {

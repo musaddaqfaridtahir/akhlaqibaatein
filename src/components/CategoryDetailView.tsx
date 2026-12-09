@@ -5,19 +5,20 @@ import Link from 'next/link';
 import { Folder, BookOpen, Clock, ArrowRight } from 'lucide-react';
 import { Category } from '@/data/types';
 import { getCategoryTitle, getCategoryDesc } from '@/data/categories';
-import { Quote, Article } from '@/data/types';
+import { Quote } from '@/data/types';
 import {
+  ArticleSummary,
   getArticleTitle,
   getArticleSummary,
   getArticleReadTime,
-} from '@/data/articles';
+} from '@/lib/dataHelpers';
 import QuoteCard from './QuoteCard';
 import { useLanguage } from '@/context/LanguageContext';
 
 interface CategoryDetailViewProps {
   category: Category;
   quotes: Quote[];
-  articles: Article[];
+  articles: ArticleSummary[];
 }
 
 export default function CategoryDetailView({

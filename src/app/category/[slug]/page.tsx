@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { categories, getCategoryBySlug } from '@/data/categories';
 import { getQuotesByCategory } from '@/data/quotes';
 import { articles } from '@/data/articles';
+import { toArticleSummary } from '@/lib/dataHelpers';
 import { buildCategoryMetadata, BASE_URL } from '@/lib/quoteSeo';
 import CategoryDetailView from '@/components/CategoryDetailView';
 import AdSlot from '@/components/AdSlot';
@@ -34,7 +35,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const categoryQuotes = getQuotesByCategory(slug);
-  const categoryArticles = articles.filter((art) => art.category === slug);
+  const categoryArticles = articles
+    .filter((art) => art.category === slug)
+    .map(toArticleSummary);
 
   return (
     <div className="space-y-10">
