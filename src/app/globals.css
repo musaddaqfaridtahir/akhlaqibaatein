@@ -56,7 +56,6 @@ html.lang-ur .font-body-lang {
   word-spacing: normal !important;
   direction: rtl;
   font-feature-settings: "kern" 1, "liga" 1;
-  text-rendering: optimizeLegibility;
 }
 
 @media (max-width: 640px) {
@@ -89,7 +88,6 @@ html.lang-en .font-body-lang {
   direction: rtl;
   text-align: right;
   font-feature-settings: "kern" 1, "liga" 1;
-  text-rendering: optimizeLegibility;
 }
 
 @media (max-width: 640px) {
@@ -116,7 +114,6 @@ html.lang-ur [class*="tracking-"],
   direction: rtl;
   text-align: right;
   font-feature-settings: "kern" 1, "liga" 1;
-  text-rendering: optimizeLegibility;
 }
 
 @media (max-width: 640px) {

@@ -6,7 +6,7 @@ import { buildStaticPageMetadata } from '@/lib/quoteSeo';
 export const metadata: Metadata = buildStaticPageMetadata({
   path: '/terms',
   lang: 'ur',
-  title: 'Terms & Conditions (شرائط و ضوابط) | AkhlaqiBaatein.com',
+  title: 'Terms & Conditions (شرائط و ضوابط)',
   description:
     'Terms of use and conditions for visitors, content sharing, and educational resources on AkhlaqiBaatein.com.',
   keywords: ['Terms and Conditions', 'شرائط و ضوابط', 'قوانین'],
@@ -41,7 +41,7 @@ export default function TermsPage() {
             2. Intellectual Property & Permissible Educational Sharing
           </h2>
           <p>
-            The moral and spiritual texts presented on AkhlaqiBaatein.com originate from classical Islamic scholarship, hadith collections, and historical public domain works (such as <em>Makhzan-e-Akhlaq</em>). The digital presentations, original commentary, transliterations, code, and graphical layout are copyrighted by AkhlaqiBaatein.com.
+            The moral and spiritual texts presented on AkhlaqiBaatein.com are freshly composed in clear modern language based on universal Quranic teachings, authenticated classical Hadith compilations, and historical public-domain Islamic literature. The original articles, modern translations, commentary, transliterations, code, and graphical layout are copyrighted by AkhlaqiBaatein.com. If any rights holder believes a quote or reference requires correction or removal, please contact info@akhlaqibaatein.com for immediate review.
           </p>
           <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-urdu leading-[2.1]">
             <strong>اشتراک اور شیئرنگ کی اجازت: </strong>

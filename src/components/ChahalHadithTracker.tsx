@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import {
   CheckCircle2,
   Circle,
@@ -18,8 +19,11 @@ import {
   getHadithRef,
   getHadithTheme,
 } from '@/data/chahalHadith';
-import StatusImageModal from './StatusImageModal';
-import { CanvasData } from '@/lib/canvasGenerator';
+import type { CanvasData } from '@/lib/canvasGenerator';
+
+const StatusImageModal = dynamic(() => import('./StatusImageModal'), {
+  ssr: false,
+});
 
 interface ChahalHadithTrackerProps {
   hadithList: ChahalHadithItem[];

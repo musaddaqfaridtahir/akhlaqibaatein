@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { seoCollections, getCollectionTitle } from '@/data/collections';
 
-import React, { useState, useMemo } from 'react';
-import { Search, X, BookOpen, ChevronDown } from 'lucide-react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { Search, X, BookOpen, ChevronDown, Loader2 } from 'lucide-react';
 import { Quote } from '@/data/types';
 import QuoteCard from './QuoteCard';
 import { useLanguage } from '@/context/LanguageContext';
@@ -18,17 +18,28 @@ import {
 
 interface SearchAndQuoteFeedProps {
   initialQuotes: Quote[];
+  initialTotalCount?: number;
+  remoteMode?: boolean;
   excludeId?: string;
 }
 
 const INITIAL_VISIBLE_COUNT = 15;
 const LOAD_MORE_STEP = 20;
 
-export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchAndQuoteFeedProps) {
+export default function SearchAndQuoteFeed({
+  initialQuotes,
+  initialTotalCount,
+  remoteMode = false,
+}: SearchAndQuoteFeedProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string>('All');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
+  const [remoteItems, setRemoteItems] = useState<Quote[]>(initialQuotes);
+  const [remoteTotal, setRemoteTotal] = useState<number>(initialTotalCount ?? initialQuotes.length);
+  const [isLoadingRemote, setIsLoadingRemote] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const isFirstFilterRender = useRef(true);
   const { language, t } = useLanguage();
 
   const isUrdu = language === 'ur';
@@ -92,7 +103,85 @@ export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchA
     ],
   }[language];
 
+  useEffect(() => {
+    if (!remoteMode) return;
+    if (isFirstFilterRender.current) {
+      isFirstFilterRender.current = false;
+      return;
+    }
+
+    // Restore instant SSR initial list when all filters are cleared
+    if (!searchQuery.trim() && selectedCategory === 'All' && selectedTag === 'All') {
+      setRemoteItems(initialQuotes);
+      setRemoteTotal(initialTotalCount ?? initialQuotes.length);
+      setIsLoadingRemote(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setIsLoadingRemote(true);
+      try {
+        const params = new URLSearchParams({
+          offset: '0',
+          limit: String(INITIAL_VISIBLE_COUNT),
+          category: selectedCategory,
+          tag: selectedTag,
+          q: searchQuery.trim(),
+          excludeNaat: '1',
+        });
+        const res = await fetch(`/api/quotes?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        setRemoteItems(data.items || []);
+        setRemoteTotal(typeof data.total === 'number' ? data.total : 0);
+      } catch {
+        // Ignore aborted requests
+      } finally {
+        setIsLoadingRemote(false);
+      }
+    }, searchQuery.trim() ? 220 : 0);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [remoteMode, searchQuery, selectedCategory, selectedTag, initialQuotes, initialTotalCount]);
+
+  const handleLoadMoreRemote = async () => {
+    if (isLoadingMore) return;
+    setIsLoadingMore(true);
+    try {
+      const params = new URLSearchParams({
+        offset: String(remoteItems.length),
+        limit: String(LOAD_MORE_STEP),
+        category: selectedCategory,
+        tag: selectedTag,
+        q: searchQuery.trim(),
+        excludeNaat: '1',
+      });
+      const res = await fetch(`/api/quotes?${params.toString()}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const newItems: Quote[] = data.items || [];
+      setRemoteItems((prev) => {
+        const existingIds = new Set(prev.map((p) => p.id));
+        return [...prev, ...newItems.filter((item) => !existingIds.has(item.id))];
+      });
+      if (typeof data.total === 'number') {
+        setRemoteTotal(data.total);
+      }
+    } catch {
+      // Ignore network errors silently
+    } finally {
+      setIsLoadingMore(false);
+    }
+  };
+
   const filteredQuotes = useMemo(() => {
+    if (remoteMode) return remoteItems;
     return initialQuotes.filter((q) => {
       // Filter by tag
       if (selectedTag !== 'All') {
@@ -133,13 +222,15 @@ export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchA
 
       return true;
     });
-  }, [initialQuotes, searchQuery, selectedTag, selectedCategory, language]);
+  }, [remoteMode, remoteItems, initialQuotes, searchQuery, selectedTag, selectedCategory, language]);
 
   const visibleQuotes = useMemo(() => {
+    if (remoteMode) return remoteItems;
     return filteredQuotes.slice(0, visibleCount);
-  }, [filteredQuotes, visibleCount]);
+  }, [remoteMode, remoteItems, filteredQuotes, visibleCount]);
 
-  const remainingCount = Math.max(0, filteredQuotes.length - visibleQuotes.length);
+  const totalMatchingCount = remoteMode ? remoteTotal : filteredQuotes.length;
+  const remainingCount = Math.max(0, totalMatchingCount - visibleQuotes.length);
   const nextBatchCount = Math.min(LOAD_MORE_STEP, remainingCount);
 
   return (
@@ -274,7 +365,7 @@ export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchA
       {/* Results Count & Reset Filter */}
       <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 px-1">
         <span className={isUrdu ? 'font-urdu text-xs sm:text-sm' : ''}>
-          {t.availableQuotes} <strong>{filteredQuotes.length}</strong> {t.itemsFound}
+          {t.availableQuotes} <strong>{totalMatchingCount}</strong> {t.itemsFound}
         </span>
         {(searchQuery || selectedTag !== 'All' || selectedCategory !== 'All') && (
           <button
@@ -294,7 +385,11 @@ export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchA
       </div>
 
       {/* Sleek Line-by-Line List of Quotes */}
-      {filteredQuotes.length > 0 ? (
+      {isLoadingRemote ? (
+        <div className="flex items-center justify-center py-12 bg-white dark:bg-[#11221c] rounded-3xl border border-stone-200 dark:border-emerald-800/60">
+          <Loader2 className="w-6 h-6 animate-spin text-emerald-700 dark:text-amber-400" />
+        </div>
+      ) : totalMatchingCount > 0 ? (
         <div className="space-y-4 sm:space-y-5">
           <div className="flex flex-col gap-3">
             {visibleQuotes.map((quote, idx) => (
@@ -310,36 +405,43 @@ export default function SearchAndQuoteFeed({ initialQuotes, excludeId }: SearchA
                 }`}
               >
                 {isUrdu
-                  ? `اس وقت ${visibleQuotes.length} از ${filteredQuotes.length} اقوال دکھائے جا رہے ہیں`
+                  ? `اس وقت ${visibleQuotes.length} از ${totalMatchingCount} اقوال دکھائے جا رہے ہیں`
                   : language === 'ro'
-                  ? `Abhi ${visibleQuotes.length} / ${filteredQuotes.length} aqwal dikhaye ja rahe hain`
-                  : `Showing ${visibleQuotes.length} of ${filteredQuotes.length} sayings`}
+                  ? `Abhi ${visibleQuotes.length} / ${totalMatchingCount} aqwal dikhaye ja rahe hain`
+                  : `Showing ${visibleQuotes.length} of ${totalMatchingCount} sayings`}
               </p>
 
               <div className="w-52 h-1.5 rounded-full bg-stone-200 dark:bg-emerald-950 overflow-hidden">
                 <div
                   className="h-full bg-emerald-700 dark:bg-amber-400 transition-all duration-300 rounded-full"
                   style={{
-                    width: `${Math.min(100, (visibleQuotes.length / filteredQuotes.length) * 100)}%`,
+                    width: `${Math.min(100, (visibleQuotes.length / totalMatchingCount) * 100)}%`,
                   }}
                 />
               </div>
 
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
-                className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer ${
+                disabled={isLoadingMore}
+                onClick={() =>
+                  remoteMode
+                    ? handleLoadMoreRemote()
+                    : setVisibleCount((prev) => prev + LOAD_MORE_STEP)
+                }
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer disabled:opacity-60 ${
                   isUrdu ? 'font-urdu leading-normal' : ''
                 }`}
               >
-                {isUrdu ? (
+                {isLoadingMore ? (
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                ) : isUrdu ? (
                   <span>مزید اقوال دیکھیں ({nextBatchCount} مزید)</span>
                 ) : language === 'ro' ? (
                   <span>Mazeed Aqwal Dekhein ({nextBatchCount} aur)</span>
                 ) : (
                   <span>Load More Sayings ({nextBatchCount} More)</span>
                 )}
-                <ChevronDown className="w-4 h-4 shrink-0" />
+                {!isLoadingMore && <ChevronDown className="w-4 h-4 shrink-0" />}
               </button>
             </div>
           )}

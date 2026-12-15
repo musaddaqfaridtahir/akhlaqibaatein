@@ -10,6 +10,8 @@ import HomePageClient from '@/components/HomePageClient';
 
 export default function HomePage() {
   const quoteOfTheDay = quotes.find((q) => q.featured) || quotes[0];
+  const feedQuotes = quotes.filter((q) => q.category !== 'naat-sharif');
+  const initialFeedQuotes = feedQuotes.slice(0, 15);
   const featuredArticles = [...articles]
     .reverse()
     .slice(0, 3)
@@ -26,6 +28,8 @@ export default function HomePage() {
   return (
     <HomePageClient
       quoteOfTheDay={quoteOfTheDay}
+      initialFeedQuotes={initialFeedQuotes}
+      totalFeedQuotes={feedQuotes.length}
       featuredArticles={featuredArticles}
       duroodCount={duroodList.length}
       duainCount={duainList.length}

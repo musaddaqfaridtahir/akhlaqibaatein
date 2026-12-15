@@ -1,5 +1,4 @@
 import { Language, Quote } from './types';
-import { quotes } from './quotes';
 
 export interface CollectionFaq {
   questionUrdu: string;
@@ -361,8 +360,8 @@ export function toSerializableCollection(col: SeoCollection): SerializableSeoCol
   };
 }
 
-export function getQuotesForCollection(collection: SeoCollection): Quote[] {
-  return quotes.filter(collection.matcher);
+export function getQuotesForCollection(collection: SeoCollection, allQuotes: Quote[]): Quote[] {
+  return allQuotes.filter(collection.matcher);
 }
 
 export function getCollectionTitle(col: SerializableSeoCollection, lang: Language): string {

@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Folder, BookOpen, Clock, ArrowRight } from 'lucide-react';
+import { Folder, BookOpen, Clock, ArrowRight, ChevronDown } from 'lucide-react';
 import { Category } from '@/data/types';
 import { getCategoryTitle, getCategoryDesc } from '@/data/categories';
 import { Quote } from '@/data/types';
@@ -14,6 +14,9 @@ import {
 } from '@/lib/dataHelpers';
 import QuoteCard from './QuoteCard';
 import { useLanguage } from '@/context/LanguageContext';
+
+const INITIAL_VISIBLE = 15;
+const LOAD_MORE_STEP = 20;
 
 interface CategoryDetailViewProps {
   category: Category;
@@ -28,9 +31,13 @@ export default function CategoryDetailView({
 }: CategoryDetailViewProps) {
   const { language, t } = useLanguage();
   const isUrdu = language === 'ur';
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
   const catTitle = getCategoryTitle(category, language);
   const catDesc = getCategoryDesc(category, language);
+  const visibleQuotes = quotes.slice(0, visibleCount);
+  const remainingCount = Math.max(0, quotes.length - visibleQuotes.length);
+  const nextBatchCount = Math.min(LOAD_MORE_STEP, remainingCount);
 
   return (
     <div className="space-y-12">
@@ -74,10 +81,54 @@ export default function CategoryDetailView({
         </div>
 
         {quotes.length > 0 ? (
-          <div className="flex flex-col gap-3">
-            {quotes.map((q, idx) => (
-              <QuoteCard key={q.id} quote={q} index={idx} showCategoryBadge={false} />
-            ))}
+          <div className="space-y-5">
+            <div className="flex flex-col gap-3">
+              {visibleQuotes.map((q, idx) => (
+                <QuoteCard key={q.id} quote={q} index={idx} showCategoryBadge={false} />
+              ))}
+            </div>
+
+            {remainingCount > 0 && (
+              <div className="pt-2 flex flex-col items-center justify-center gap-3">
+                <p
+                  className={`text-xs sm:text-sm text-slate-500 dark:text-slate-400 ${
+                    isUrdu ? 'font-urdu leading-normal' : ''
+                  }`}
+                >
+                  {isUrdu
+                    ? `اس وقت ${visibleQuotes.length} از ${quotes.length} اقوال دکھائے جا رہے ہیں`
+                    : language === 'ro'
+                    ? `Abhi ${visibleQuotes.length} / ${quotes.length} aqwal dikhaye ja rahe hain`
+                    : `Showing ${visibleQuotes.length} of ${quotes.length} sayings`}
+                </p>
+
+                <div className="w-52 h-1.5 rounded-full bg-stone-200 dark:bg-emerald-950 overflow-hidden">
+                  <div
+                    className="h-full bg-emerald-700 dark:bg-amber-400 transition-all duration-300 rounded-full"
+                    style={{
+                      width: `${Math.min(100, (visibleQuotes.length / quotes.length) * 100)}%`,
+                    }}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                  className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer ${
+                    isUrdu ? 'font-urdu leading-normal' : ''
+                  }`}
+                >
+                  <span>
+                    {isUrdu
+                      ? `مزید اقوال دیکھیں (${nextBatchCount} مزید)`
+                      : language === 'ro'
+                      ? `Mazeed Aqwal Dekhein (${nextBatchCount} aur)`
+                      : `Load More Sayings (${nextBatchCount} More)`}
+                  </span>
+                  <ChevronDown className="w-4 h-4 shrink-0" />
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="text-center py-12 bg-white dark:bg-[#11221c] rounded-3xl border border-stone-200 dark:border-emerald-800/60">

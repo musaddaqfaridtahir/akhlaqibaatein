@@ -14,6 +14,26 @@ const nextConfig: NextConfig = {
         destination: '/:lang/duain',
         permanent: true,
       },
+      {
+        source: '/naat/faaslon-ko-takalluf-hai-hum-se-agar',
+        destination: '/naat',
+        permanent: true,
+      },
+      {
+        source: '/:lang(ur|roman|en)/naat/faaslon-ko-takalluf-hai-hum-se-agar',
+        destination: '/:lang/naat',
+        permanent: true,
+      },
+      {
+        source: '/naat/tajdar-e-haram-ae-shahenshah-e-deen',
+        destination: '/naat',
+        permanent: true,
+      },
+      {
+        source: '/:lang(ur|roman|en)/naat/tajdar-e-haram-ae-shahenshah-e-deen',
+        destination: '/:lang/naat',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

@@ -9,7 +9,7 @@ import { buildStaticPageMetadata } from '@/lib/quoteSeo';
 export const metadata: Metadata = buildStaticPageMetadata({
   path: '/chahal-hadith',
   lang: 'ur',
-  title: 'چَہل حدیث (40 Hadith) حفظ ٹریکر | AkhlaqiBaatein.com',
+  title: 'چَہل حدیث (40 Hadith) حفظ ٹریکر',
   description:
     'رسول اللہ ﷺ کی چالیس جامع، مختصر اور مستند احادیثِ مبارکہ (اربعین) کا حفظ ٹریکر۔ عربی متن، اردو ترجمہ، رومن اردو اور مختصر اخلاقی سبق کے ساتھ۔',
   keywords: [

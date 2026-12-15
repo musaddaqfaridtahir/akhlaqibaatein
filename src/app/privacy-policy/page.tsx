@@ -6,7 +6,7 @@ import { buildStaticPageMetadata } from '@/lib/quoteSeo';
 export const metadata: Metadata = buildStaticPageMetadata({
   path: '/privacy-policy',
   lang: 'ur',
-  title: 'Privacy Policy (پرائیویسی پالیسی) | AkhlaqiBaatein.com',
+  title: 'Privacy Policy (پرائیویسی پالیسی)',
   description:
     'Complete Google AdSense-compliant Privacy Policy for AkhlaqiBaatein.com, explaining our usage of cookies, DART cookies, and third-party advertising partners.',
   keywords: ['Privacy Policy', 'پرائیویسی پالیسی', 'AdSense Privacy Compliance'],

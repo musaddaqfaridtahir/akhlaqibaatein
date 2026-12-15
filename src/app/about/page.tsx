@@ -16,7 +16,7 @@ export default function AboutPage() {
       subtitle: 'ایک غیر تجارتی اور خالص علمی و فکری کاوش جس کا مقصد نسلِ نو کے دل و دماغ کو اسلامی مکارمِ اخلاق، نبوی آداب اور کلاسیکی دانائی کی خوشبو سے معطر کرنا ہے۔',
       missionHeading: 'ہماری بنیادی تحریک اور پس منظر',
       missionText1: 'موجودہ ڈیجیٹل دور میں جہاں سوشل میڈیا پر معلومات کا طوفان برپا ہے، وہاں باوقار اخلاق، صبر، شکر، بڑوں کا ادب اور حسنِ معاشرت کی اقدار تیزی سے پسِ پشت جا رہی ہیں۔ کتابیں الماریوں کی زینت بن چکی ہیں اور نئی نسل کا رابطہ اپنی روایات سے کمزور ہو رہا ہے۔',
-      missionText2: 'اس فکری ضرورت کو محسوس کرتے ہوئے ہم نے "اخلاقی باتیں ڈاٹ کام" کی بنیاد رکھی۔ ہمارا مشن کلاسیکی اخلاقی شاہکاروں جیسے کہ "مخزنِ اخلاق"، اقوالِ خلفائے راشدین، اور جامع احادیثِ مبارکہ کو جدید اور موبائل فرینڈلی شکل میں دنیا بھر کے قارئین تک پہنچانا ہے۔',
+      missionText2: 'اس فکری ضرورت کو محسوس کرتے ہوئے ہم نے "اخلاقی باتیں ڈاٹ کام" کی بنیاد رکھی۔ ہمارا مشن قرآنِ مجید، مستند احادیثِ مبارکہ، اقوالِ خلفائے راشدین اور کلاسیکی اسلامی اخلاقی ادب کو جدید، آسان اور موبائل فرینڈلی شکل میں دنیا بھر کے قارئین تک پہنچانا ہے۔',
       standardsHeading: 'ادارتی معیار اور تحقیق کا طریقہ کار',
       standard1: 'صحت و اسناد: ہم ہر آیت، حدیث اور قول کا اصل حوالہ (کتاب اور باب کے ساتھ) نقل کرنے کے پابند ہیں۔',
       standard2: 'غیر فرقہ وارانہ رویہ: ہمارا پورٹل ہر قسم کے مسلکی تعصب سے پاک، خالصتاً آفاقی اسلامی اخلاقیات اور انسانیت سازی پر مرکوز ہے۔',
@@ -28,7 +28,7 @@ export default function AboutPage() {
       subtitle: 'Aik ghair-tijarati aur khalis ilmi koshish jis ka maqsad nasal-e-nau ko Islami akhlaqiat, nabawi aadaab aur classic hikmat se aagah karna hai.',
       missionHeading: 'Hamari Bunyadi Tehreek aur Pas-Manzar',
       missionText1: 'Digital dor mein social media ke bahaao ke darmiyan ba-waqar akhlaq, sabr, shukr aur bhalai ki qadrein peechay reh gayi hain. Naujawan nasal ka rabta kitabon se toot raha hai.',
-      missionText2: 'Is zaroorat ke pesh-e-nazar hum ne AkhlaqiBaatein.com shuru kiya. Hamara mission Makhzan-e-Akhlaq, Aqwal-e-Khulafa aur mustanad ahadith ko mobile-friendly andaz mein aam karna hai.',
+      missionText2: 'Is zaroorat ke pesh-e-nazar hum ne AkhlaqiBaatein.com shuru kiya. Hamara mission Quran-e-Majeed, Sahih Ahadith, Aqwal-e-Khulafa aur classic Islami adab ko aasan, mobile-friendly andaz mein aam karna hai.',
       standardsHeading: 'Idarati Meyar aur Tehqeeq',
       standard1: 'Sihhat aur Asnad: Har aayat, hadith aur qol ka asal hawala kitab ke sath darj kiya jata hai.',
       standard2: 'Ghair-Firqawarana Rawaiyya: Hamara platform kisi maslaki taasub se paak, aafaqi Islami akhlaq par qayam hai.',
@@ -40,7 +40,7 @@ export default function AboutPage() {
       subtitle: 'An independent educational initiative dedicated to reviving classical Islamic virtues, prophetic etiquette, and timeless moral maxims for the modern digital generation.',
       missionHeading: 'Our Background & Core Inspiration',
       missionText1: 'In an era of fleeting digital noise, foundational human virtues such as patience, gratitude, humility, and honest labor are increasingly displaced. Younger generations frequently lose touch with the enduring moral masterpieces of classical Islamic civilization.',
-      missionText2: 'AkhlaqiBaatein.com was created to bridge this divide by authenticating, digitizing, and illuminating monumental ethical works such as Makhzan-e-Akhlaq, the maxims of the Rightly Guided Caliphs, and authentic prophetic aphorisms.',
+      missionText2: 'AkhlaqiBaatein.com was created to bridge this divide by presenting universal Quranic ethics, authentic Prophetic traditions, sayings of the Rightly Guided Caliphs, and classical moral literature in clear modern Urdu, Roman Urdu, and English.',
       standardsHeading: 'Editorial Rigor & Verification Standards',
       standard1: 'Authenticity & Sources: Every verse, tradition, and historical saying is meticulously cross-referenced against authentic classical texts.',
       standard2: 'Universal Islamic Ethics: Our platform remains resolutely non-sectarian, focusing entirely upon universal moral character, spiritual purification, and social justice.',
@@ -107,10 +107,10 @@ export default function AboutPage() {
           </div>
           <p className={isUrdu ? 'font-urdu text-base sm:text-lg leading-[2.2] text-slate-800 dark:text-emerald-100/90' : 'text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-emerald-100/90'}>
             {isUrdu
-              ? 'اس پلیٹ فارم کے اخلاقی مضامین و انتخاب میں مستند کتبِ تفسیر و حدیث، نہج البلاغہ، حلیۃ الاولیاء اور کلاسیکی اخلاقی تالیف ’مخزنِ اخلاق‘ سے استفادہ کیا گیا ہے۔'
+              ? 'اس پلیٹ فارم کے اخلاقی مضامین و انتخاب میں قرآنِ کریم، مستند کتبِ حدیث (صحیح بخاری، صحیح مسلم، سنن اربعہ) اور کلاسیکی اسلامی اخلاقی ادب سے استفادہ کرتے ہوئے تازہ اور آسان عصری زبان میں مواد پیش کیا جاتا ہے۔'
               : language === 'ro'
-              ? 'Is platform ke akhlaqi mazameen aur intekhab mein mustanad kutub-e-tafseer o hadith, Nahj al-Balagha, Hilyat al-Awliya aur classical akhlaqi taleef ’Makhzan-e-Akhlaq‘ se istifada kiya gaya hai.'
-              : 'The ethical insights and selections on this platform draw directly from authoritative commentaries of the Quran, authentic Hadith collections, Nahj al-Balagha, Hilyat al-Awliya, and the classical moral masterpiece "Makhzan-e-Akhlaq".'}
+              ? 'Is platform ke akhlaqi mazameen aur intekhab mein Quran-e-Kareem, mustanad kutub-e-hadith (Sahih Bukhari, Sahih Muslim, Sunan-e-Arbaa) aur classical Islami adab ki roshni mein taza aur aasan zaban mein mawad pesh kiya jata hai.'
+              : 'The ethical insights and selections on this platform are freshly written in clear modern language grounded in the Noble Quran, canonical Hadith collections (Sahih al-Bukhari, Sahih Muslim, and the Sunan), and classical Islamic moral literature.'}
           </p>
         </div>
 

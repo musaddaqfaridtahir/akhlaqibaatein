@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Copy,
   Check,
@@ -26,7 +27,10 @@ import { getCategoryBySlug, getCategoryTitle } from '@/data/categories';
 import { uiTranslations } from '@/data/uiTranslations';
 import { useLanguage } from '@/context/LanguageContext';
 import { getLocalizedQuoteUrl } from '@/lib/routeHelpers';
-import StatusImageModal from './StatusImageModal';
+
+const StatusImageModal = dynamic(() => import('./StatusImageModal'), {
+  ssr: false,
+});
 
 /**
  * Safely renders honorific ligatures (ﷺ) in an inline non-overflowing span
@@ -285,21 +289,23 @@ export default function QuoteCard({
         )}
       </article>
 
-      {/* Status Image Generator Modal in Active Language (No duplicate title passed) */}
-      <StatusImageModal
-        isOpen={showStatusModal}
-        onClose={() => setShowStatusModal(false)}
-        data={{
-          text: quoteText,
-          explanation: quoteAmliSabaq || cleanTashreeh,
-          author: quoteAuthor,
-          category: categoryTitle,
-          slug: quote.slug,
-          lang: activeLanguage,
-          title: undefined,
-          bookRef: cleanSource || undefined,
-        }}
-      />
+      {/* Status Image Generator Modal loaded on-demand only when opened */}
+      {showStatusModal && (
+        <StatusImageModal
+          isOpen={showStatusModal}
+          onClose={() => setShowStatusModal(false)}
+          data={{
+            text: quoteText,
+            explanation: quoteAmliSabaq || cleanTashreeh,
+            author: quoteAuthor,
+            category: categoryTitle,
+            slug: quote.slug,
+            lang: activeLanguage,
+            title: undefined,
+            bookRef: cleanSource || undefined,
+          }}
+        />
+      )}
     </>
   );
 }

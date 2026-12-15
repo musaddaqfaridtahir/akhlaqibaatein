@@ -64,6 +64,30 @@ Yeh woh inqilab tha jis ne Bilal Habshi (R.A) aur Salman Farsi (R.A) ko Quraish 
         bodyEnglish: `Before a gathering exceeding one hundred thousand pilgrims on the plains of Arafat, Prophet Muhammad ﷺ delivered the universal charter of human equality:
 "O people! Verily your Lord is One and your father is one. An Arab has no superiority over a non-Arab, nor does a non-Arab have superiority over an Arab; a white person has no superiority over a black person, nor does a black person have superiority over a white person, except through God-consciousness."
 This divine truth elevated Bilal the Abyssinian, Salman the Persian, and Suhayb the Roman to the foremost ranks of leadership alongside the nobility of Quraish.`
+      },
+      {
+        heading: 'Humility in Daily Household Life',
+        headingUrdu: 'گھریلو زندگی اور روزمرہ معمولات میں سادگی و تواضع',
+        headingRoman: 'Gharelu Zindagi aur Rozmarrah Mamoolat mein Saadgi o Tawazoh',
+        headingEnglish: 'Simplicity and Humility in Everyday Household Life',
+        bodyUrdu: `ریاستِ مدینہ کے سربراہ اور دو جہانوں کے سردار ہونے کے باوجود حضور اکرم ﷺ کی گھریلو زندگی سادگی اور عاجزی کا پیکر تھی۔ ام المومنین حضرت عائشہ صدیقہؓ سے جب پوچھا گیا کہ رسول اللہ ﷺ گھر میں کیا کرتے تھے تو آپؓ نے فرمایا کہ وہ اپنے اہلِ خانہ کی خدمت میں مصروف رہتے، اپنے کپڑے خود سی لیتے، اپنے جوتے خود مرمت فرما لیتے اور بکری کا دودھ خود دوہ لیتے تھے (صحیح بخاری)۔
+جب کوئی مہمان یا صحابی مجلس میں تشریف لاتے تو آپ ﷺ ان کے لیے مخصوص امتیاز یا بلند نشست نہیں رکھتے تھے، بلکہ جہاں جگہ ملتی وہیں تشریف فرما ہو جاتے۔ حتیٰ کہ باہر سے آنے والا اجنبی شخص صحابہؓ کے درمیان بیٹھے حضور ﷺ کو پہچان نہیں پاتا تھا اور پوچھتا تھا کہ آپ میں سے محمد ﷺ کون ہیں۔ یہ سادگی اس بات کا ثبوت تھی کہ اسلام میں عزت کا معیار ظاہری شان و شوکت نہیں بلکہ عاجزی اور حسنِ اخلاق ہے۔`,
+        bodyRoman: `Riyasat-e-Madinah ke sarbarah hone ke bawajood Huzoor Akram ﷺ ki gharelu zindagi nihayat saadgi aur aajzi ka namoona thi. Umm-ul-Momineen Hazrat Aisha Siddiqa (R.A) farmati hain ke Rasool Allah ﷺ ghar mein ahl-e-khana ki khidmat mein masroof rehte, apne kapray khud see lete aur jootay khud marammat farma lete thay (Sahih Bukhari).
+Majlis mein bhi Aap ﷺ kisi khaas oonchi nashist par nahi baithte thay balkay jahan jagah milti wahin tashreef farma ho jate, yahan tak ke bahir se aane wala ajnabi shakhs poochta ke aap mein se Muhammad ﷺ kaun hain.`,
+        bodyEnglish: `Despite serving as the head of state in Madinah and the final Messenger of God, Prophet Muhammad ﷺ led a household life marked by extraordinary modesty. When asked what the Prophet ﷺ did at home, Aisha (R.A) replied that he served his family, mended his own sandals, patched his own garments, and attended to everyday chores until the call to prayer sounded (Sahih al-Bukhari).
+In public gatherings, he sat wherever space was available rather than occupying an elevated throne, to the point that visiting travelers often had to ask which person in the circle was the Messenger of Allah ﷺ.`
+      },
+      {
+        heading: 'Modern Lessons for Muslim Society',
+        headingUrdu: 'آج کے معاشرے کے لیے نبوی مساوات کے عملی اسباق',
+        headingRoman: 'Aaj ke Muashray ke liye Nabawi Masawat ke Amli Asbaaq',
+        headingEnglish: 'Practical Lessons of Prophetic Equality for Modern Society',
+        bodyUrdu: `آج جب ہمارے معاشرے میں ذات پات، زبان، علاقائیت اور مالی حیثیت کی بنیاد پر فاصلے بڑھ رہے ہیں، سیرتِ نبوی ﷺ ہمیں ایک روشن لائحہ عمل عطا کرتی ہے۔ اپنے ماتحت ملازمین، گھریلو خادمین اور محنت کش طبقے کے ساتھ عزت و احترام سے پیش آنا، ان کی اجرت وقت پر ادا کرنا اور انہیں اپنے برابر انسان سمجھنا حقیقی ایمانی تقاضا ہے۔
+اگر ہر مسلمان اپنے گھر، دفتر اور محلے میں تکبر کے بجائے تواضع اور تعصب کے بجائے اخوت کو اپنا لے تو نفرتیں خود بخود محبت اور بھائی چارے میں تبدیل ہو جائیں گی۔ یہی وہ اخلاقی انقلاب ہے جس نے چودہ سو سال قبل بکھری ہوئی انسانیت کو یکجا کیا تھا۔`,
+        bodyRoman: `Aaj jab hamare muashray mein zaat-paat, zaban aur daulat ki buniyad par faaslay barh rahe hain, Seerat-e-Nabawi ﷺ hamein wazeh rasta dikhati hai. Apne mulazimeen, ghar ke khadimon aur mazdooron ke sath izzat se pesh aana aur unki ujrat waqt par ada karna iman ka taqaza hai.
+Agar har Musalman ghar aur daftar mein takabbur ki jagah aajzi aur taasub ki jagah mohabbat ko apna le to pura muashra aman ka gehwara ban sakta hai.`,
+        bodyEnglish: `In a contemporary world still fractured by status, class, and tribalism, the Prophetic model offers an urgent corrective. Honoring employees, domestic workers, and laborers, paying wages promptly, and discarding superiority complexes are direct expressions of living faith.
+When believers replace arrogance with humility in their homes and workplaces, social resentment gives way to mutual dignity and lasting brotherhood.`
       }
     ],
     keyTakeaways: [
@@ -127,6 +151,39 @@ He famously declared: "If a stray dog were to die of hunger on the banks of the 
 Ghulam ne kaha ke bojh main uthata hoon, to Umar (R.A) ne farmaya: "Kya qayamat ke din tum Umar ka bojh uthao ge?" Unhon ne khud khana paka kar bachon ko khilaya.`,
         bodyEnglish: `Upon discovering a destitute mother boiling pebbles in water merely to lull her weeping children to sleep, Caliph Umar rushed to the treasury. He loaded a heavy sack of flour and provisions upon his own back.
 When his servant Aslam offered to carry the sack, Umar wept and answered: "Will you carry my sins on the Day of Judgment?" He walked the distance himself, stoked the fire, prepared the food, and waited until the children smiled.`
+      },
+      {
+        heading: 'Accountability of Governors and Officials',
+        headingUrdu: 'گورنروں اور سرکاری عہدیداروں کا کڑا احتساب',
+        headingRoman: 'Governors aur Sarkari Ohdedaron ka Kara Ehtisab',
+        headingEnglish: 'Strict Accountability of Governors and Public Officials',
+        bodyUrdu: `حضرت عمر فاروقؓ کا عدل صرف عام شہریوں تک محدود نہ تھا بلکہ آپ نے حکومتی گورنروں اور ریاستی عمال کے لیے تاریخ کا سخت ترین نظامِ احتساب قائم فرمایا۔ کسی بھی گورنر کی تقرری کے وقت اس کے تمام ذاتی اثاثوں کی فہرست تیار کی جاتی تھی اور عہدے سے فراغت پر دوبارہ جانچ کی جاتی کہ کہیں سرکاری منصب سے ناجائز فائدہ تو نہیں اٹھایا گیا۔
+آپ گورنروں سے چار باتوں کا عہد لیتے تھے: باریک عیش و عشرت والا لباس نہیں پہنیں گے، چھنا ہوا شاہی آٹا نہیں کھائیں گے، ترکی گھوڑے پر غرور کی سواری نہیں کریں گے، اور اپنے دروازے پر دربان مقرر نہیں کریں گے تاکہ کوئی مظلوم یا حاجت مند کسی بھی وقت براہِ راست اپنی شکایت پیش کر سکے۔ حج کے موقع پر تمام گورنروں کو جمع کر کے عوام کے سامنے ان کے خلاف شکایات سنی جاتیں اور فوری انصاف فراہم کیا جاتا تھا۔`,
+        bodyRoman: `Hazrat Umar Farooq (R.A) ka adal sirf aam logon tak mehdood na tha balkay aap ne sarkari governors aur ohdedaron ke liye tareekh ka sakht tareen ehtisab nizam qaim farmaya. Kisi bhi governor ki taqarruri ke waqt us ke zaati asason ki fehrist banai jati thi taake koi mansab se najayaz faida na utha sake.
+Aap governors ko sakht hidayat dete thay ke apne darwaze par darban na bithayein taake koi bhi mazloom bila-khauf apni shikayat pesh kar sake, aur Hajj ke mauqay par khule aam awam ke samne un ka ehtisab hota tha.`,
+        bodyEnglish: `Caliph Umar's (R.A) sense of justice applied most rigorously to state officials. Before appointing any governor, he recorded an inventory of their personal assets so that unexplained enrichment during public office could be audited and returned to the public treasury.
+He instructed governors never to place gatekeepers at their doors that might block the poor or oppressed from seeking immediate redress. During the annual pilgrimage season, he summoned provincial leaders to answer publicly before ordinary citizens.`
+      },
+      {
+        heading: 'Supremacy of Law and Social Welfare',
+        headingUrdu: 'قانون کی بالادستی اور فلاحی ریاست کا قیام',
+        headingRoman: 'Qanoon ki Baladasti aur Falahi Riyasat ka Qiyam',
+        headingEnglish: 'Rule of Law and Founding the Islamic Welfare State',
+        bodyUrdu: `عہدِ فاروقی کی ایک روشن مثال مصر کے گورنر حضرت عمرو بن العاصؓ کے بیٹے کا مشہور واقعہ ہے۔ جب ایک قبطی (غیر مسلم مصری شہری) نے گھوڑ دوڑ میں گورنر کے بیٹے کو ہرا دیا اور بیٹے نے غصے میں اسے کوڑا مارا تو وہ مظلوم شکایت لے کر مدینہ پہنچا۔ حضرت عمرؓ نے گورنر اور ان کے بیٹے دونوں کو طلب کیا، مظلوم کے ہاتھ میں کوڑا دیا اور اس کا پورا بدلہ دلوایا، اور پھر وہ سنہرا جملہ ارشاد فرمایا جو آج بھی انسانی حقوق کی تاریخ میں جگمگا رہا ہے: "تم نے لوگوں کو کب سے اپنا غلام بنا لیا حالانکہ ان کی ماؤں نے انہیں آزاد جنا تھا!"
+اسی طرح آپؓ نے بوڑھوں، معذوروں، یتیموں اور غیر مسلم نادار شہریوں تک کے لیے بیت المال سے مستقل وظائف مقرر فرمائے۔ ایک مرتبہ ایک بوڑھے ذمی (غیر مسلم شہری) کو بھیک مانگتے دیکھا تو فوری طور پر اس کا جزیہ معاف کر دیا اور بیت المال سے اس کا ماہانہ وظیفہ جاری کرایا، یہ فرماتے ہوئے کہ یہ انصاف نہیں کہ ہم اس کی جوانی میں ٹیکس لیں اور بڑھاپے میں اسے بے سہارا چھوڑ دیں۔`,
+        bodyRoman: `Ahd-e-Farooqi mein qanoon ke samne ameer aur ghareeb, governor aur aam shehri sab barabar thay. Jab Misr ke governor ke betay ne aik aam Qibti shehri par zulm kiya to Hazrat Umar (R.A) ne dono ko Madinah talab kar ke mazloom ko pura insaf dilwaya aur farmaya: "Tum ne logon ko kab se ghulam bana liya halanke un ki maon ne unhein azaad jana tha!"
+Aap ne budhay, yateem aur ghair-Muslim nadaar shehriyon ke liye bhi Bait-ul-Maal se wazaif muqarrar farmaye aur aik misali falahi riyasat ki buniyad rakhi.`,
+        bodyEnglish: `Under Umar's (R.A) administration, no family lineage or official rank stood above the law. When the son of a provincial governor struck an ordinary Egyptian citizen after losing a race, Umar summoned both father and son to Madinah, granted the citizen full legal restitution, and delivered his immortal rebuke: "Since when have you enslaved people whom their mothers bore free?"
+He further pioneered social welfare stipends for infants, widows, the elderly, and impoverished non-Muslim citizens alike—remarking that it was unjust to collect civic dues from a citizen in youth and abandon them in old age.`
+      },
+      {
+        heading: 'Lessons for Modern Leadership and Personal Responsibility',
+        headingUrdu: 'موجودہ دور کے حکمرانوں اور ہر فرد کے لیے عملی اسباق',
+        headingRoman: 'Maujooda Daur ke liye Amli Asbaaq',
+        headingEnglish: 'Enduring Lessons for Leaders and Citizens Today',
+        bodyUrdu: `حضرت عمر فاروقؓ کی سیرت صرف حکمرانوں کے لیے نہیں بلکہ ہر اس شخص کے لیے مشعلِ راہ ہے جس کے سپرد کوئی بھی ذمہ داری ہو—خواہ وہ گھر کا سربراہ ہو، استاد ہو، دفتر کا منیجر ہو یا کاروبار کا مالک۔ ذمہ داری کا احساس، ماتحتوں کے حقوق کی پاسداری، قانون کا احترام اور خدا کے سامنے جوابدہی کا خوف وہ چار ستون ہیں جن پر ایک کامیاب اور خوشحال معاشرہ تعمیر ہوتا ہے۔`,
+        bodyRoman: `Hazrat Umar Farooq (R.A) ki seerat sirf hukmaranon ke liye nahi balkay ghar ke sarbarah, ustad, manager aur har zimmedar fard ke liye mashal-e-rah hai. Adal, amanat, zimmedari ka ehsas aur Allah ke samne jawab-dehi ka khauf hi ek behtareen muashray ki buniyad hain.`,
+        bodyEnglish: `The legacy of Umar ibn al-Khattab (R.A) speaks not only to heads of state, but to parents, teachers, managers, and every individual entrusted with authority. Integrity, fairness toward subordinates, respect for the law, and mindfulness of accountability before God remain the timeless pillars of thriving communities.`
       }
     ],
     keyTakeaways: [
@@ -169,22 +226,71 @@ When his servant Aslam offered to carry the sack, Umar wept and answered: "Will 
         headingUrdu: 'حضرت جبریلؑ کی وصیت اور میراث کا گمان',
         headingRoman: 'Jibreel A.S ki Wasiyyat',
         headingEnglish: 'The Continuous Counsel of Archangel Gabriel',
-        bodyUrdu: `رسول اللہ ﷺ نے ارشاد فرمایا: "حضرت جبریل علیہ السلام مجھے پڑوسی کے حقوق کی اس قدر کثرت اور تاکید کے ساتھ وصیت فرماتے رہے کہ مجھے گمان ہونے لگا کہ شاید وہ پڑوسی کو وراثت اور جائیداد کا حصہ دار بنا دیں گے۔"`,
-        bodyRoman: `Rasool Allah ﷺ ne farmaya: "Hazrat Jibreel (A.S) mujhe parosi ke huqooq ki is qadar takeed karte rahe ke mujhe gumaan hone laga ke shayad woh parosi ko wirasat mein hissa-daar bana dein ge."`,
-        bodyEnglish: `The Messenger of Allah ﷺ said: "The Angel Gabriel continued to enjoin me with regard to the neighbor with such insistence that I began to think he would make the neighbor an inheritor in one's estate."`
+        bodyUrdu: `رسول اللہ ﷺ نے ارشاد فرمایا: "حضرت جبریل علیہ السلام مجھے پڑوسی کے حقوق کی اس قدر کثرت اور تاکید کے ساتھ وصیت فرماتے رہے کہ مجھے گمان ہونے لگا کہ شاید وہ پڑوسی کو وراثت اور جائیداد کا حصہ دار بنا دیں گے۔" (صحیح بخاری: 6014، صحیح مسلم: 2624)
+اسلام ایک کامل معاشرتی دین ہے جو محض انفرادی عبادات پر اکتفا نہیں کرتا بلکہ گھر کی دہلیز سے باہر نکل کر گلی محلے میں امن، محبت، باہمی اعتماد اور ہمدردی کی فضا قائم کرتا ہے۔ قرآنِ مجید میں سورۃ النساء (آیت 36) میں اللہ تعالیٰ نے والدین اور رشتہ داروں کے فوراً بعد رشتہ دار پڑوسی اور اجنبی پڑوسی کے ساتھ احسان اور حسنِ سلوک کا حکم دیا ہے۔`,
+        bodyRoman: `Rasool Allah ﷺ ne farmaya: "Hazrat Jibreel (A.S) mujhe parosi ke huqooq ki is qadar takeed karte rahe ke mujhe gumaan hone laga ke shayad woh parosi ko wirasat mein hissa-daar bana dein ge." (Sahih Bukhari: 6014, Sahih Muslim: 2624)
+Islam sirf infiradi ibadat ka nahi balkay pakeeza muashrat ka deen hai. Surah An-Nisa (4:36) mein Allah Ta'ala ne walidain aur rishtedaron ke baad rishtedar aur ghair-rishtedar dono parosion ke sath ihsan aur bhalai ka wazeh hukum diya hai.`,
+        bodyEnglish: `The Messenger of Allah ﷺ said: "The Angel Gabriel continued to enjoin me with regard to the neighbor with such insistence that I began to think he would make the neighbor an inheritor in one's estate." (Sahih al-Bukhari 6014; Sahih Muslim 2624)
+Islam is a deeply social faith that extends compassion beyond private worship into the neighborhood street. In Surah An-Nisa (4:36), immediately after devotion to God and kindness to parents, the Quran commands excellence toward both the neighbor who is kin and the neighbor who is a stranger.`
+      },
+      {
+        heading: 'Three Categories of Neighbors in Islam',
+        headingUrdu: 'اسلام میں پڑوسیوں کی تین اقسام اور ان کے درجات',
+        headingRoman: 'Islam mein Parosion ki 3 Aqsaam aur Un ke Darjat',
+        headingEnglish: 'The Three Categories of Neighbors in Islamic Ethics',
+        bodyUrdu: `علمائے کرام اور فقہاء نے احادیثِ مبارکہ کی روشنی میں پڑوسی کی تین قسمیں بیان فرمائی ہیں:
+اول: وہ پڑوسی جو مسلمان بھی ہو اور رشتہ دار بھی — اس کے تین حقوق ہیں: پڑوسی ہونے کا حق، رشتہ داری کا حق، اور اسلام کا حق۔
+دوم: وہ پڑوسی جو مسلمان ہو مگر رشتہ دار نہ ہو — اس کے دو حقوق ہیں: پڑوسی ہونے کا حق اور اخوتِ اسلامی کا حق۔
+سوم: غیر مسلم پڑوسی — اس کا بھی پڑوسی اور انسان ہونے کا پورا حق ہے، جس میں سلامتی، تحفظ، حسنِ سلوک، بیماری میں عیادت اور مشکل وقت میں مدد شامل ہے۔
+حضرت عبداللہ بن عمروؓ کے گھر جب بکری ذبح ہوئی تو انہوں نے بار بار اپنے خادم سے پوچھا: "کیا تم نے ہمارے یہودی پڑوسی کو اس میں سے تحفہ بھیجا؟" اور پھر حضرت جبریلؑ والی حدیث سنائی۔ یہ اسلامی رواداری اور حسنِ معاشرت کا لازوال عملی نمونہ ہے۔`,
+        bodyRoman: `Ulema ne ahadith ki roshni mein parosion ki teen aqsaam bayan ki hain: pehla woh jo Musalman bhi ho aur rishtedar bhi (3 huqooq), doosra Musalman parosi (2 huqooq), aur teesra ghair-Muslim parosi jis ka insani aur parosi hone ka mukammal haq hai.
+Hazrat Abdullah bin Amr (R.A) ke ghar jab bakri zibah hui to unhon ne bar bar pucha ke kya hamare Yahoodi parosi ko gosht bheja gaya hai — yeh Islami rawadari aur husn-e-sulook ki behtareen misal hai.`,
+        bodyEnglish: `Classical scholars classify neighbors into three distinct tiers based on Prophetic traditions: the neighbor who is both Muslim and a relative (holding three rights), the Muslim neighbor (holding two rights), and the non-Muslim neighbor (holding the full inviolable right of neighborliness and human dignity).
+When a sheep was slaughtered in the household of the Companion Abdullah ibn Amr (R.A), he repeatedly asked his servant whether a portion had been gifted to their Jewish neighbor, citing the Prophet's ﷺ emphasis on Jibreel's counsel—a shining model of practical civic kindness.`
+      },
+      {
+        heading: 'Protecting Neighbors from Harm and Sharing Blessings',
+        headingUrdu: 'پڑوسی کو تکلیف سے بچانا اور خوشی و غمی میں شریک ہونا',
+        headingRoman: 'Parosi ko Takleef se Bachana aur Khushi Ghami mein Shareek Hona',
+        headingEnglish: 'Shielding Neighbors from Harm and Sharing Daily Kindness',
+        bodyUrdu: `صحیح بخاری (حدیث 6016) میں رسول اللہ ﷺ نے تین مرتبہ قسم کھا کر فرمایا: "اللہ کی قسم وہ مومن نہیں، اللہ کی قسم وہ مومن نہیں، اللہ کی قسم وہ مومن نہیں!" صحابہؓ نے عرض کیا: یا رسول اللہ کون؟ فرمایا: "جس کا پڑوسی اس کی شرارتوں اور ایذا رسانی سے محفوظ نہ ہو۔"
+دوسری جانب حضور اکرم ﷺ نے حضرت ابوذرؓ کو نصیحت فرمائی: "اے ابوذر! جب تم شوربا پکاؤ تو اس میں پانی تھوڑا زیادہ کر لو اور اپنے پڑوسیوں کا خیال رکھو۔" (صحیح مسلم: 2625)۔ نیز فرمایا کہ وہ شخص کامل مومن نہیں جو خود پیٹ بھر کر سو جائے جبکہ اس کا پڑوسی اس کے پہلو میں بھوکا ہو۔ اس سے واضح ہوتا ہے کہ پڑوسی کے ساتھ بھلائی کے لیے دولت مند ہونا شرط نہیں بلکہ حساس دل اور ایثار کا جذبہ کافی ہے۔`,
+        bodyRoman: `Sahih Bukhari (6016) mein Rasool Allah ﷺ ne teen martaba qasam kha kar farmaya ke woh shakhs kamil momin nahi jis ka parosi us ki takleef aur shararat se mehfooz na ho.
+Sahih Muslim (2625) mein Aap ﷺ ne Hazrat Abu Dharr (R.A) se farmaya ke jab salan pakao to us mein shorba barha lo aur apne parosion ka khayal rakho. Yeh taleem sikhata hai ke hamdardi ke liye ameer hona zaroori nahi balkay khalis dil kafi hai.`,
+        bodyEnglish: `In Sahih al-Bukhari (6016), Prophet Muhammad ﷺ swore thrice: "By Allah, he does not truly believe—whose neighbor is not safe from his harm." This severe warning underscores that outward religiosity cannot compensate for mistreating those living beside us.
+Conversely, the Prophet ﷺ advised Abu Dharr (R.A): "When you cook stew, add a little extra water and look after your neighbors" (Sahih Muslim 2625). True generosity does not require wealth; sharing even a humble meal builds unbreakable bonds of trust.`
+      },
+      {
+        heading: 'Modern Urban Neighborhood Etiquette',
+        headingUrdu: 'دورِ حاضر کے شہری ماحول میں پڑوسی کے عملی حقوق',
+        headingRoman: 'Daur-e-Hazir ke Shehri Mahol mein Parosi ke Amli Huqooq',
+        headingEnglish: 'Practical Neighborly Duties in Modern Cities and Apartments',
+        bodyUrdu: `آج کل فلیٹوں، سوسائٹیوں اور گنجان شہروں میں لوگ برسوں ایک ہی دیوار کے ساتھ رہتے ہیں مگر ایک دوسرے کا نام تک نہیں جانتے۔ دورِ حاضر میں پڑوسی کے عملی حقوق میں یہ باتیں شامل ہیں:
+۱۔ گلی یا گیٹ کے سامنے گاڑی یا موٹر سائیکل اس طرح پارک نہ کرنا جس سے پڑوسی کا راستہ رکے۔
+۲۔ رات کے وقت اونچی آواز میں موسیقی، شور شرابے یا مرمت کے کام سے پڑوسی کے آرام اور بیماروں کی نیند میں خلل نہ ڈالنا۔
+۳۔ اپنے گھر کا کوڑا کرکٹ، پانی یا دھواں پڑوسی کی طرف نہ پھینکنا اور ان کی نجی زندگی (پرائیویسی) کا مکمل احترام کرنا۔
+۴۔ خوشی کے مواقع پر مبارکباد دینا، بیماری میں عیادت کرنا، سفر کے دوران ان کے گھر کی حفاظت کا خیال رکھنا اور ان کے بچوں پر شفقت کرنا۔`,
+        bodyRoman: `Aaj kal shehron aur apartments mein parosion ke amli huqooq mein shamil hai: gari aisi jagah park na karna jis se unka rasta ruke, raat ko shor ya tez awaaz se unki neend kharab na karna, kachra ya pani unki taraf na phenkna, unki privacy ka ehtiram karna, aur khushi ghami ya bimari mein unka haal poochna.`,
+        bodyEnglish: `In modern apartments and busy urban neighborhoods, prophetic neighborliness translates into concrete everyday habits: never blocking a neighbor's driveway or gate, keeping noise low at night so elders and children can rest, keeping shared hallways and drains clean, respecting household privacy, and checking in during illness, travel, or moments of celebration.`
       }
     ],
     keyTakeaways: [
       'چالیس گھروں تک کے پڑوسی ہمارے اخلاقی اور سماجی دائرے میں شامل ہیں۔',
-      'پڑوسی کے مذہب سے قطع نظر اس کی عزت اور خبرگیری ہر مؤمن کا اخلاقی فریضہ ہے۔'
+      'پڑوسی کے مذہب سے قطع نظر اس کی عزت، حفاظت اور خبرگیری ہر مؤمن کا اخلاقی فریضہ ہے۔',
+      'راستہ نہ روکنا، شور سے بچنا اور پرائیویسی کا احترام جدید شہری زندگی میں پڑوسی کا بنیادی حق ہے۔',
+      'کھانے یا خوشی کے موقع پر معمولی سا تحفہ بھیجنا دلوں میں محبت اور برکت پیدا کرتا ہے۔'
     ],
     keyTakeawaysRoman: [
       '40 gharon tak ke parosi hamare samaji dairey mein shamil hain.',
-      'Parosi chahay ghair-Muslim ho, us ki izzat karna lazmi hai.'
+      'Parosi chahay ghair-Muslim ho, us ki izzat aur hifazat karna lazmi hai.',
+      'Rasta na rokna, shor se bachna aur privacy ka khayal rakhna daur-e-hazir ka ahem haq hai.',
+      'Khane ya khushi mein parosi ko yaad rakhna mohabbat aur barkat barhata hai.'
     ],
     keyTakeawaysEnglish: [
-      'The radius of neighborhood ethics extends forty households in every direction.',
-      'Honoring and shielding neighbors is mandatory regardless of their religious identity.'
+      'The radius of neighborhood ethics extends generously across one\'s surrounding community.',
+      'Honoring and shielding neighbors is mandatory regardless of their faith or background.',
+      'Respecting parking space, quiet hours, cleanliness, and privacy are vital modern duties.',
+      'Sharing even a modest dish or greeting fosters lasting warmth and trust.'
     ],
     tags: ['Hamsaya', 'Parosi', 'Huqooq-ul-Ibaad', 'Muashrat']
   },

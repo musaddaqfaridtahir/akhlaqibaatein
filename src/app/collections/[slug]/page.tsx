@@ -7,6 +7,7 @@ import {
   getQuotesForCollection,
   toSerializableCollection,
 } from '@/data/collections';
+import { quotes } from '@/data/quotes';
 import { buildCollectionMetadata, BASE_URL } from '@/lib/quoteSeo';
 import JsonLd from '@/components/JsonLd';
 import CollectionDetailView from '@/components/CollectionDetailView';
@@ -36,7 +37,7 @@ export default async function CollectionSlugPage({ params }: PageProps) {
     notFound();
   }
 
-  const matchedQuotes = getQuotesForCollection(collection);
+  const matchedQuotes = getQuotesForCollection(collection, quotes);
   const faqItems = collection.faqs.map((f) => ({
     question: `${f.questionUrdu} (${f.questionEnglish})`,
     answer: `${f.answerUrdu} — ${f.answerEnglish}`,

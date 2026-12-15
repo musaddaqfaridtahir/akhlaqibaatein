@@ -9,32 +9,32 @@ import {
   ChevronRight,
   Layers,
   Library,
+  Loader2,
   Sparkles,
 } from 'lucide-react';
 import { books, getBookAuthor, getBookDesc, getBookTitle, getChapterDesc, getChapterTitle } from '@/data/books';
 import { categories, getCategoryTitle } from '@/data/categories';
-import { quotes } from '@/data/quotes';
+import type { Quote } from '@/data/types';
 import { useLanguage } from '@/context/LanguageContext';
 import QuoteCard from '@/components/QuoteCard';
 import AdSlot from '@/components/AdSlot';
 import SupportAndResourcesCard from '@/components/SupportAndResourcesCard';
 
-const INITIAL_QUOTES = 12;
 const STEP_QUOTES = 12;
 
-export default function MakhzanBookView() {
+interface MakhzanBookViewProps {
+  initialQuotes: Quote[];
+  totalCount: number;
+}
+
+export default function MakhzanBookView({ initialQuotes, totalCount }: MakhzanBookViewProps) {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
-  const [visibleCount, setVisibleCount] = useState(INITIAL_QUOTES);
+  const [visibleQuotes, setVisibleQuotes] = useState<Quote[]>(initialQuotes);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   const primaryBook = books[0];
   const ArrowIcon = isUrdu ? ChevronLeft : ChevronRight;
-
-  // Curated classical ethics quotes derived from Makhzan-e-Akhlaq & parallel sources
-  const curatedQuotes = quotes.filter((q) => {
-    const rawRef = `${q.bookRef || ''} ${q.source || ''} ${q.sourceEnglish || ''}`.toLowerCase();
-    return q.bookSlug === primaryBook.slug || rawRef.includes('makhzan') || rawRef.includes('مخزن');
-  });
 
   const chapterCategorySlugs = [
     'ahkam-e-khuda',
@@ -44,9 +44,28 @@ export default function MakhzanBookView() {
     'ambiya-o-hukama',
   ];
 
-  const displayList = curatedQuotes.length > 0 ? curatedQuotes : quotes.slice(0, 36);
-  const visibleQuotes = displayList.slice(0, visibleCount);
-  const remaining = Math.max(0, displayList.length - visibleCount);
+  const remaining = Math.max(0, totalCount - visibleQuotes.length);
+
+  const handleLoadMore = async () => {
+    if (isLoadingMore || remaining <= 0) return;
+    setIsLoadingMore(true);
+    try {
+      const res = await fetch(
+        `/api/quotes?makhzan=1&offset=${visibleQuotes.length}&limit=${STEP_QUOTES}`
+      );
+      if (!res.ok) return;
+      const data = await res.json();
+      const nextItems: Quote[] = data.items || [];
+      setVisibleQuotes((prev) => {
+        const seen = new Set(prev.map((p) => p.id));
+        return [...prev, ...nextItems.filter((item) => !seen.has(item.id))];
+      });
+    } catch {
+      // Ignore transient network failures
+    } finally {
+      setIsLoadingMore(false);
+    }
+  };
 
   return (
     <div
@@ -115,10 +134,10 @@ export default function MakhzanBookView() {
             }`}
           >
             {isUrdu
-              ? 'اس پلیٹ فارم کے اخلاقی مضامین و انتخاب میں مستند کتبِ تفسیر و حدیث، نہج البلاغہ، حلیۃ الاولیاء اور کلاسیکی اخلاقی تالیف ’مخزنِ اخلاق‘ سے استفادہ کیا گیا ہے۔'
+              ? 'اس صفحے پر پیش کیے جانے والے تمام اخلاقی اقوال و دروس قرآنِ کریم، مستند کتبِ حدیث (صحیح بخاری، صحیح مسلم و سننِ اربعہ) اور کلاسیکی اسلامی اخلاقی ورثے کی روشنی میں موضوع وار مرتب کیے گئے ہیں۔'
               : language === 'ro'
-              ? 'Is platform ke akhlaqi mazameen aur intekhab mein mustanad kutub-e-tafseer o hadith, Nahj al-Balagha, Hilyat al-Awliya aur klasiki akhlaqi taalif "Makhzan-e-Akhlaq" se istifada kiya gaya hai.'
-              : 'The ethical teachings on this page draw upon authenticated Quranic commentary, Prophetic Hadith compilations, Nahj al-Balagha, Hilyat al-Awliya, and the classical Urdu ethical compendium Makhzan-e-Akhlaq.'}
+              ? 'Is safhay par pesh kiye jane wale tamam akhlaqi aqwal o asbaaq Quran-e-Kareem, mustanad kutub-e-hadith aur klasiki Islami akhlaqi wirsay ki roshni mein murattab kiye gaye hain.'
+              : 'The ethical teachings on this page are organized thematically from the Noble Quran, canonical Prophetic Hadith collections, and classical Islamic moral heritage.'}
           </p>
         </div>
       </header>
@@ -216,13 +235,13 @@ export default function MakhzanBookView() {
             }`}
           >
             {isUrdu
-              ? 'مخزنِ اخلاق سے منتخب اقوال و دروس'
+              ? 'منتخب کلاسیکی اخلاقی اقوال و دروس'
               : language === 'ro'
-              ? 'Makhzan-e-Akhlaq se Muntakhab Aqwal o Asbaaq'
+              ? 'Muntakhab Klasiki Akhlaqi Aqwal o Asbaaq'
               : 'Selected Teachings & Moral Reflections'}
           </h2>
           <span className={`text-xs sm:text-sm text-slate-500 dark:text-emerald-300/80 ${isUrdu ? 'font-urdu' : ''}`}>
-            {displayList.length} {isUrdu ? 'مضامین' : language === 'ro' ? 'Aqwal' : 'Entries'}
+            {totalCount} {isUrdu ? 'مضامین' : language === 'ro' ? 'Aqwal' : 'Entries'}
           </span>
         </div>
 
@@ -236,19 +255,26 @@ export default function MakhzanBookView() {
           <div className="pt-3 flex justify-center">
             <button
               type="button"
-              onClick={() => setVisibleCount((prev) => prev + STEP_QUOTES)}
-              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer ${
+              disabled={isLoadingMore}
+              onClick={handleLoadMore}
+              className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-slate-950 font-bold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer disabled:opacity-60 ${
                 isUrdu ? 'font-urdu leading-normal' : ''
               }`}
             >
-              <span>
-                {isUrdu
-                  ? `مزید اقوال پڑھیں (${remaining} باقی)`
-                  : language === 'ro'
-                  ? `Mazeed Aqwal Parhein (${remaining} Baqi)`
-                  : `Load More Teachings (${remaining} Remaining)`}
-              </span>
-              <ChevronDown className="w-4 h-4 shrink-0" />
+              {isLoadingMore ? (
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+              ) : (
+                <>
+                  <span>
+                    {isUrdu
+                      ? `مزید اقوال پڑھیں (${remaining} باقی)`
+                      : language === 'ro'
+                      ? `Mazeed Aqwal Parhein (${remaining} Baqi)`
+                      : `Load More Teachings (${remaining} Remaining)`}
+                  </span>
+                  <ChevronDown className="w-4 h-4 shrink-0" />
+                </>
+              )}
             </button>
           </div>
         )}

@@ -6,7 +6,7 @@ import { buildStaticPageMetadata } from '@/lib/quoteSeo';
 export const metadata: Metadata = buildStaticPageMetadata({
   path: '/disclaimer',
   lang: 'ur',
-  title: 'Disclaimer (اعلانِ لاتعلقی و علمی وضاحت) | AkhlaqiBaatein.com',
+  title: 'Disclaimer (اعلانِ لاتعلقی و علمی وضاحت)',
   description:
     'Islamic, religious, and educational content disclaimer for AkhlaqiBaatein.com.',
   keywords: ['Disclaimer', 'اعلان لاتعلقی', 'علمی وضاحت'],
@@ -40,7 +40,7 @@ export default function DisclaimerPage() {
             </span>
           </div>
           <p className="font-urdu leading-[2.2] text-slate-800 dark:text-emerald-100/90 text-base">
-            اس پلیٹ فارم کے اخلاقی مضامین و انتخاب میں مستند کتبِ تفسیر و حدیث، نہج البلاغہ، حلیۃ الاولیاء اور کلاسیکی اخلاقی تالیف ’مخزنِ اخلاق‘ سے استفادہ کیا گیا ہے۔
+            اس پلیٹ فارم کے اخلاقی مضامین و انتخاب میں قرآنِ کریم، مستند کتبِ حدیث (صحیح بخاری، صحیح مسلم و سننِ اربعہ) اور کلاسیکی اسلامی اخلاقی ادب سے استفادہ کرتے ہوئے تازہ اور آسان عصری زبان میں مواد پیش کیا جاتا ہے۔
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function DisclaimerPage() {
             2. احادیث و اسناد کی تحقیق (Hadith Authentication Policy)
           </h2>
           <p className="font-urdu leading-[2.2] text-slate-700 dark:text-slate-300 text-base">
-            ہم احادیث اور تاریخی اقوال نقل کرتے وقت ائمہ محدثین کی کتب (جیسے صحیح بخاری، صحیح مسلم، سنن اربعہ اور مخزنِ اخلاق) سے مکمل حوالہ نقل کرنے کی ہر ممکن کوشش کرتے ہیں۔ اگر کسی جگہ ترجمے، املاء یا حوالہ میں کوئی نادانستہ غلطی نظر آئے تو ہم سے رابطہ فرما کر تصحیح فرمائیں، ہم فوری تحقیق کے بعد اصلاح کے پابند ہیں۔
+            ہم احادیث اور تاریخی اقوال نقل کرتے وقت ائمہ محدثین کی کتب (جیسے صحیح بخاری، صحیح مسلم اور سنن اربعہ) سے مکمل حوالہ نقل کرنے کی ہر ممکن کوشش کرتے ہیں۔ اگر کسی جگہ ترجمے، املاء یا حوالہ میں کوئی نادانستہ غلطی نظر آئے تو ہم سے رابطہ فرما کر تصحیح فرمائیں، ہم فوری تحقیق کے بعد اصلاح کے پابند ہیں۔
           </p>
         </div>
 

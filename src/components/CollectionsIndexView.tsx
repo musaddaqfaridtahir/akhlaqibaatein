@@ -8,13 +8,16 @@ import {
   getCollectionBadge,
   getCollectionIntro,
   getCollectionTitle,
-  getQuotesForCollection,
 } from '@/data/collections';
 import { useLanguage } from '@/context/LanguageContext';
 import AdSlot from '@/components/AdSlot';
 import SupportAndResourcesCard from '@/components/SupportAndResourcesCard';
 
-export default function CollectionsIndexView() {
+interface CollectionsIndexViewProps {
+  collectionCounts: Record<string, number>;
+}
+
+export default function CollectionsIndexView({ collectionCounts }: CollectionsIndexViewProps) {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
   const ArrowCta = isUrdu ? ArrowLeft : ArrowRight;
@@ -72,7 +75,7 @@ export default function CollectionsIndexView() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         {seoCollections.map((col) => {
-          const matchedCount = getQuotesForCollection(col).length;
+          const matchedCount = collectionCounts[col.slug] ?? 0;
           return (
             <Link
               key={col.slug}

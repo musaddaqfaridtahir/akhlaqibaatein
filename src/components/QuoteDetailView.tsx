@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Sparkles,
   BookOpen,
@@ -32,7 +33,10 @@ import {
 import { getCategoryTitle } from '@/data/categories';
 import { useLanguage } from '@/context/LanguageContext';
 import QuoteCard from './QuoteCard';
-import StatusImageModal from './StatusImageModal';
+
+const StatusImageModal = dynamic(() => import('./StatusImageModal'), {
+  ssr: false,
+});
 
 interface QuoteDetailViewProps {
   quote: Quote;
@@ -707,21 +711,23 @@ export default function QuoteDetailView({
         </section>
       )}
 
-      {/* Status Image Modal */}
-      <StatusImageModal
-        isOpen={showStatusModal}
-        onClose={() => setShowStatusModal(false)}
-        data={{
-          text: quoteText,
-          explanation: quoteAmliSabaq || quoteTashreeh,
-          author: quoteAuthor,
-          category: categoryTitle,
-          slug: quote.slug,
-          lang: activeLang,
-          title: quoteTitle,
-          bookRef: cleanSource || undefined,
-        }}
-      />
+      {/* Status Image Modal loaded on-demand */}
+      {showStatusModal && (
+        <StatusImageModal
+          isOpen={showStatusModal}
+          onClose={() => setShowStatusModal(false)}
+          data={{
+            text: quoteText,
+            explanation: quoteAmliSabaq || quoteTashreeh,
+            author: quoteAuthor,
+            category: categoryTitle,
+            slug: quote.slug,
+            lang: activeLang,
+            title: quoteTitle,
+            bookRef: cleanSource || undefined,
+          }}
+        />
+      )}
     </>
   );
 }

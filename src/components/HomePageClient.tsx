@@ -17,7 +17,7 @@ import {
   Calculator,
   Feather,
 } from 'lucide-react';
-import dynamic from 'next/dynamic';
+import SearchAndQuoteFeed from '@/components/SearchAndQuoteFeed';
 import { categories, getCategoryBySlug, getCategoryTitle, getCategoryDesc } from '@/data/categories';
 import type { Quote } from '@/data/types';
 import {
@@ -39,16 +39,10 @@ import AdSlot from '@/components/AdSlot';
 import { useLanguage } from '@/context/LanguageContext';
 import { SHOW_SUPPORT_SECTION } from '@/config/features';
 
-const HomeQuoteFeedLoader = dynamic(() => import('@/components/HomeQuoteFeedLoader'), {
-  loading: () => (
-    <div className="rounded-3xl p-8 bg-white dark:bg-[#11221c] border border-stone-200 dark:border-emerald-800/60 text-center text-sm text-slate-500 animate-pulse">
-      Loading quotes...
-    </div>
-  ),
-});
-
 export interface HomePageClientProps {
   quoteOfTheDay: Quote;
+  initialFeedQuotes: Quote[];
+  totalFeedQuotes: number;
   featuredArticles: ArticleSummary[];
   duroodCount: number;
   duainCount: number;
@@ -59,6 +53,8 @@ export interface HomePageClientProps {
 
 export default function HomePageClient({
   quoteOfTheDay,
+  initialFeedQuotes,
+  totalFeedQuotes,
   featuredArticles,
   duroodCount,
   duainCount,
@@ -77,7 +73,7 @@ export default function HomePageClient({
     ur: {
       badge: 'کلاسیکی اخلاقیات و روحانی بصیرت کا گنجینہ',
       title: 'اخلاقی باتیں و اسلامی حکمت',
-      desc: 'قرآنی احکام، ارشاداتِ نبوی ﷺ، اقوالِ صحابہؓ اور کلاسیکی کتب (جیسے مخزنِ اخلاق) کا مستند ذخیرہ۔ باوقار واٹس ایپ اسٹیٹس جنریٹر کے ساتھ۔',
+      desc: 'قرآنی احکام، مستند احادیثِ نبوی ﷺ، اقوالِ صحابہؓ، مسنون دعائیں، درود و وظائف اور اسلامی کیلکولیٹرز — اردو، رومن اردو اور انگلش میں۔',
       hadithBtn: 'چہل احادیث حفظ کریں',
       libraryBtn: 'کتب خانہ دیکھیں',
       categoriesHeading: 'موضوعات و ابوابِ اخلاق',
@@ -87,7 +83,7 @@ export default function HomePageClient({
     ro: {
       badge: 'Classic Akhlaqiat aur Roohani Baseerat ka Zakheera',
       title: 'Akhlaqi Baatein aur Islami Hikmat',
-      desc: 'Quran-e-Majeed, Irshadat-e-Nabawi ﷺ, Aqwal-e-Sahaba (R.A) aur classic kutub (Makhzan-e-Akhlaq) ka mustanad zakheera. WhatsApp status card generator ke sath.',
+      desc: 'Quran-e-Majeed, Sahih Ahadith-e-Nabawi ﷺ, Aqwal-e-Sahaba (R.A), Masnoon Duain, Durood-e-Pak aur Islami calculators — Urdu, Roman Urdu aur English mein.',
       hadithBtn: '40 Ahadith Hifz Karein',
       libraryBtn: 'Kutub Khana Dekhein',
       categoriesHeading: 'Categories aur Abwab-e-Akhlaq',
@@ -97,7 +93,7 @@ export default function HomePageClient({
     en: {
       badge: 'Treasury of Classical Islamic Ethics & Spiritual Wisdom',
       title: 'Akhlaqi Baatein & Islamic Wisdom',
-      desc: 'Authentic Quranic injunctions, Prophetic traditions, sayings of the Companions, and classical moral literature with instant WhatsApp status card generator.',
+      desc: 'Authentic Quranic guidance, Prophetic traditions, sayings of the Companions, Masnoon Duas, online Tasbeeh, and Islamic calculators in Urdu, Roman Urdu & English.',
       hadithBtn: 'Memorize 40 Hadith',
       libraryBtn: 'Explore Books Library',
       categoriesHeading: 'Thematic Moral Categories',
@@ -995,7 +991,11 @@ export default function HomePageClient({
 
       {/* Main Interactive Search & Quotes Feed */}
       <section className="space-y-6 pt-4">
-        <HomeQuoteFeedLoader />
+        <SearchAndQuoteFeed
+          initialQuotes={initialFeedQuotes}
+          initialTotalCount={totalFeedQuotes}
+          remoteMode
+        />
       </section>
 
       {/* Mid-Page AdSlot */}
