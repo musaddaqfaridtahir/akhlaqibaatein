@@ -6,6 +6,7 @@ import { hadithArticlesNew } from './hadithArticlesNew';
 import { newScholarlyArticles } from './newScholarlyArticles';
 import { topicWiseHadithBatch1 } from './topicWiseHadithBatch1';
 import { topicWiseHadithBatch2 } from './topicWiseHadithBatch2';
+import { classicalEthicsBatch1 } from './classicalEthicsBatch1';
 
 const baseArticles: Article[] = [
   {
@@ -678,6 +679,7 @@ export const articles: Article[] = [
   ...newScholarlyArticles,
   ...topicWiseHadithBatch1,
   ...topicWiseHadithBatch2,
+  ...classicalEthicsBatch1,
 ].map((art) => ({
   ...art,
   authorName: art.authorName ?? '',
