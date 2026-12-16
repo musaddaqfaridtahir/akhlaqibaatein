@@ -6,6 +6,7 @@ import { seoCollections } from '@/data/collections';
 import { duroodList } from '@/data/durood';
 import { duainList } from '@/data/duain';
 import { naatsList } from '@/data/naats';
+import { NAMAZ_SEO_CITIES } from '@/data/namazCities';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.akhlaqibaatein.com';
@@ -398,8 +399,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]);
 
+  // Top 12 City-Wise Namaz Timings routes (Urdu, English, Roman Urdu)
+  const namazCityRoutes: MetadataRoute.Sitemap = NAMAZ_SEO_CITIES.flatMap((c) => [
+    {
+      url: `${baseUrl}/tools/namaz-timings/${c.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/en/tools/namaz-timings/${c.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/roman/tools/namaz-timings/${c.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.9,
+    },
+  ]);
+
   return [
     ...staticRoutes,
+    ...namazCityRoutes,
     ...duroodRoutes,
     ...duainRoutes,
     ...naatRoutes,

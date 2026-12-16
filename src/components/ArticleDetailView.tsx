@@ -19,6 +19,8 @@ import {
 import { getCategoryTitle } from '@/data/categories';
 import { useLanguage } from '@/context/LanguageContext';
 import AdSlot from './AdSlot';
+import ReaderToolbar, { useReaderFontScale } from './ReaderToolbar';
+import ContextualCrossLinks from './ContextualCrossLinks';
 
 interface ArticleDetailViewProps {
   article: Article;
@@ -31,6 +33,27 @@ export default function ArticleDetailView({
 }: ArticleDetailViewProps) {
   const { language, t } = useLanguage();
   const isUrdu = language === 'ur';
+  const [fontScale, setFontScale] = useReaderFontScale();
+
+  const articleHref =
+    language === 'en'
+      ? `/en/articles/${article.slug}`
+      : language === 'ro'
+      ? `/roman/articles/${article.slug}`
+      : `/articles/${article.slug}`;
+
+  const bodySizeClass =
+    fontScale === 'xlarge'
+      ? isUrdu
+        ? 'font-urdu text-lg sm:text-xl leading-[2.3]'
+        : 'text-base sm:text-lg leading-relaxed'
+      : fontScale === 'large'
+      ? isUrdu
+        ? 'font-urdu text-base sm:text-lg leading-[2.2]'
+        : 'text-sm sm:text-base leading-relaxed'
+      : isUrdu
+      ? 'font-urdu text-sm sm:text-base leading-[2.05]'
+      : 'text-xs sm:text-sm leading-relaxed';
 
   const title = getArticleTitle(article, language);
   const summary = getArticleSummary(article, language);
@@ -94,6 +117,16 @@ export default function ArticleDetailView({
             </span>
           )}
         </div>
+
+        <ReaderToolbar
+          itemId={`article:${article.slug}`}
+          itemTitle={title}
+          itemHref={articleHref}
+          itemType="article"
+          lang={language}
+          fontScale={fontScale}
+          onFontScaleChange={setFontScale}
+        />
       </header>
 
       {/* Table of Contents Box */}
@@ -168,10 +201,8 @@ export default function ArticleDetailView({
 
               {/* Strict Language Paragraphs */}
               <div
-                className={`text-slate-800 dark:text-slate-200 space-y-4 ${
-                  isUrdu
-                    ? 'font-urdu text-sm sm:text-base leading-[1.85] sm:leading-[2.0] text-right'
-                    : 'text-xs sm:text-base leading-relaxed text-left'
+                className={`text-slate-800 dark:text-slate-200 space-y-4 transition-all ${bodySizeClass} ${
+                  isUrdu ? 'text-right' : 'text-left'
                 }`}
               >
                 {secBody.split('\n').map((para, pIdx) => {
@@ -284,6 +315,9 @@ export default function ArticleDetailView({
           </div>
         </section>
       )}
+
+      {/* Contextual Tools & Resource Cross-Links */}
+      <ContextualCrossLinks contextSlug={article.slug} lang={language} />
 
       {/* Article Tags */}
       <div className="flex items-center gap-2 flex-wrap pt-4">

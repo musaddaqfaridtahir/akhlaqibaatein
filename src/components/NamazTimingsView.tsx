@@ -47,6 +47,10 @@ const CITY_PRESETS: CityPreset[] = [
   { id: 'sahiwal', nameUr: 'ساہیوال', nameRo: 'Sahiwal', nameEn: 'Sahiwal', lat: 30.6682, lng: 73.1114, tz: 5, country: 'PK' },
   { id: 'pakpattan', nameUr: 'پاکپتن شریف', nameRo: 'Pakpattan', nameEn: 'Pakpattan', lat: 30.341, lng: 73.3866, tz: 5, country: 'PK' },
 
+  // India Major Cities
+  { id: 'delhi', nameUr: 'دہلی (بھارت)', nameRo: 'Delhi (India)', nameEn: 'New Delhi (India)', lat: 28.6139, lng: 77.209, tz: 5.5, country: 'IN' },
+  { id: 'mumbai', nameUr: 'ممبئی (بھارت)', nameRo: 'Mumbai (India)', nameEn: 'Mumbai (India)', lat: 19.076, lng: 72.8777, tz: 5.5, country: 'IN' },
+
   // Global Diaspora Cities
   { id: 'london', nameUr: 'لندن (برطانیہ)', nameRo: 'London (UK)', nameEn: 'London (UK)', lat: 51.5074, lng: -0.1278, tz: 0, country: 'UK' },
   { id: 'birmingham', nameUr: 'برمنگھم (برطانیہ)', nameRo: 'Birmingham (UK)', nameEn: 'Birmingham (UK)', lat: 52.4862, lng: -1.8904, tz: 0, country: 'UK' },
@@ -78,15 +82,27 @@ interface CalculatedTime {
   isNext: boolean;
 }
 
-export default function NamazTimingsView() {
+interface NamazTimingsViewProps {
+  initialCityId?: string;
+  defaultMethod?: 'Karachi' | 'MWL' | 'ISNA';
+  defaultAsr?: 'Hanafi' | 'Shafii';
+}
+
+export default function NamazTimingsView({
+  initialCityId = 'lahore',
+  defaultMethod = 'Karachi',
+  defaultAsr = 'Hanafi',
+}: NamazTimingsViewProps = {}) {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
   const isRoman = language === 'ro';
+  const isEnglish = language === 'en';
+  const prefix = isEnglish ? '/en' : isRoman ? '/roman' : '';
 
-  const [selectedCityId, setSelectedCityId] = useState<string>('lahore');
+  const [selectedCityId, setSelectedCityId] = useState<string>(initialCityId);
   const [customCoords, setCustomCoords] = useState<{ lat: number; lng: number; tz: number; label: string } | null>(null);
-  const [asrJuristic, setAsrJuristic] = useState<'Hanafi' | 'Shafii'>('Hanafi');
-  const [calcMethod, setCalcMethod] = useState<'Karachi' | 'MWL' | 'ISNA'>('Karachi');
+  const [asrJuristic, setAsrJuristic] = useState<'Hanafi' | 'Shafii'>(defaultAsr);
+  const [calcMethod, setCalcMethod] = useState<'Karachi' | 'MWL' | 'ISNA'>(defaultMethod);
   const [nowTime, setNowTime] = useState<Date>(getKarachiNow());
 
   // Live timer tick every second
@@ -542,6 +558,51 @@ export default function NamazTimingsView() {
               </>
             )}
           </p>
+        </div>
+      </section>
+
+      {/* Popular Cities Direct SEO Timetables */}
+      <section className="rounded-3xl p-5 sm:p-6 bg-white dark:bg-[#11221c] border border-stone-200 dark:border-emerald-800/60 shadow-sm space-y-4">
+        <div className="flex items-center gap-2">
+          <MapPin className="w-5 h-5 text-[#d4af37] shrink-0" />
+          <h3 className={`text-base sm:text-lg font-bold text-slate-900 dark:text-[#fef3c7] ${isUrdu ? 'font-urdu text-lg sm:text-xl' : ''}`}>
+            {isUrdu
+              ? 'مشہور شہروں کے روزانہ اوقاتِ نماز'
+              : isRoman
+              ? 'Mashhoor Shehron ke Rozana Namaz Timings'
+              : 'Popular Cities Daily Prayer Timetables'}
+          </h3>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+          {[
+            { slug: 'lahore', ur: 'لاہور', ro: 'Lahore', en: 'Lahore' },
+            { slug: 'karachi', ur: 'کراچی', ro: 'Karachi', en: 'Karachi' },
+            { slug: 'islamabad', ur: 'اسلام آباد', ro: 'Islamabad', en: 'Islamabad' },
+            { slug: 'faisalabad', ur: 'فیصل آباد', ro: 'Faisalabad', en: 'Faisalabad' },
+            { slug: 'multan', ur: 'ملتان', ro: 'Multan', en: 'Multan' },
+            { slug: 'delhi', ur: 'دہلی', ro: 'Delhi', en: 'New Delhi' },
+            { slug: 'mumbai', ur: 'ممبئی', ro: 'Mumbai', en: 'Mumbai' },
+            { slug: 'london', ur: 'لندن', ro: 'London', en: 'London' },
+            { slug: 'riyadh', ur: 'ریاض', ro: 'Riyadh', en: 'Riyadh' },
+            { slug: 'makkah', ur: 'مکہ مکرمہ', ro: 'Makkah', en: 'Makkah' },
+            { slug: 'dubai', ur: 'دبئی', ro: 'Dubai', en: 'Dubai' },
+            { slug: 'toronto', ur: 'ٹورنٹو', ro: 'Toronto', en: 'Toronto' },
+          ].map((c) => {
+            const active = selectedCityId === c.slug;
+            return (
+              <Link
+                key={c.slug}
+                href={`${prefix}/tools/namaz-timings/${c.slug}`}
+                className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition text-center ${
+                  active
+                    ? 'bg-emerald-800 text-white border-emerald-700 dark:bg-[#d4af37] dark:text-[#0a1411] dark:border-[#d4af37]'
+                    : 'bg-stone-50 dark:bg-[#0a1411] text-slate-800 dark:text-emerald-100 border-stone-200 dark:border-emerald-800/60 hover:border-emerald-600 dark:hover:border-[#d4af37]'
+                } ${isUrdu ? 'font-urdu leading-normal' : ''}`}
+              >
+                {isUrdu ? `${c.ur} نماز ٹائم` : isRoman ? `${c.ro} Namaz Time` : `${c.en} Prayer Times`}
+              </Link>
+            );
+          })}
         </div>
       </section>
 

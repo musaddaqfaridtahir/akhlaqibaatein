@@ -36,11 +36,20 @@ export const metadata: Metadata = {
       'پاکستان اور دنیا بھر کے لیے مستند فلکیاتی نماز کے اوقات، حنفی و شافعی آپشن اور لائیو کاؤنٹ ڈاؤن۔',
     url: pageUrl,
     type: 'website',
+    images: [
+      {
+        url: `${BASE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'نماز کے درست اوقات — AkhlaqiBaatein.com',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'نماز کے اوقات و کاؤنٹ ڈاؤن | Namaz Timings & Countdown',
     description: 'Accurate daily Islamic prayer times with live countdown to next Salah and Makruh periods.',
+    images: [`${BASE_URL}/og-image.png`],
   },
 };
 

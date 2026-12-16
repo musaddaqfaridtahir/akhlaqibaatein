@@ -26,6 +26,8 @@ import { Language } from '@/data/types';
 import { useLanguage } from '@/context/LanguageContext';
 import TasbeehCircle from '@/components/TasbeehCircle';
 import FloatingTasbeeh from '@/components/FloatingTasbeeh';
+import ReaderToolbar, { useReaderFontScale } from '@/components/ReaderToolbar';
+import ContextualCrossLinks from '@/components/ContextualCrossLinks';
 import { generateDuaStatusImage } from '@/utils/duaStatusGenerator';
 
 interface DuaDetailViewProps {
@@ -42,6 +44,14 @@ export default function DuaDetailView({ dua, routeLanguage }: DuaDetailViewProps
 
   const [copied, setCopied] = useState(false);
   const [downloadingStatus, setDownloadingStatus] = useState(false);
+  const [fontScale, setFontScale] = useReaderFontScale();
+
+  const arabicSizeClass =
+    fontScale === 'xlarge'
+      ? 'text-3xl sm:text-4xl md:text-5xl leading-[2.7]'
+      : fontScale === 'large'
+      ? 'text-2xl sm:text-4xl md:text-[2.65rem] leading-[2.6]'
+      : 'text-2xl sm:text-3xl md:text-4xl leading-[2.5]';
 
   const hubPath = isEnglish ? '/en/duain' : isRoman ? '/roman/duain' : '/duain';
   const getDetailPath = (slug: string) =>
@@ -194,13 +204,23 @@ export default function DuaDetailView({ dua, routeLanguage }: DuaDetailViewProps
           {currentTitle}
         </h1>
 
+        <ReaderToolbar
+          itemId={`duain:${dua.slug}`}
+          itemTitle={currentTitle}
+          itemHref={getDetailPath(dua.slug)}
+          itemType="duain"
+          lang={activeLang}
+          fontScale={fontScale}
+          onFontScaleChange={setFontScale}
+        />
+
         {/* Arabic Plaque with Crystal-Clear Naskh Font + Integrated Compact Circular Tasbeeh Counter */}
         <div className="relative overflow-hidden rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#07130f] via-[#0d221a] to-[#050e0b] border-2 border-[#d4af37]/70 shadow-lg text-center space-y-6">
           <p className="font-arabic text-base sm:text-lg text-[#d4af37] text-center" lang="ar" dir="rtl">
             بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
           </p>
           <p
-            className="font-arabic text-2xl sm:text-3xl md:text-4xl text-white leading-[2.5] text-center select-all"
+            className={`font-arabic ${arabicSizeClass} text-white text-center select-all transition-all`}
             lang="ar"
             dir="rtl"
           >
@@ -489,6 +509,9 @@ export default function DuaDetailView({ dua, routeLanguage }: DuaDetailViewProps
           })}
         </div>
       </section>
+
+      {/* Contextual Cross-Links to Tools & Resources */}
+      <ContextualCrossLinks contextSlug={dua.slug} lang={activeLang} />
 
       {/* Moveable Floating Tasbeeh Counter for Reading & Scrolling */}
       <FloatingTasbeeh

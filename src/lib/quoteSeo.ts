@@ -219,18 +219,18 @@ export function buildQuoteMetadata(
       siteName: 'AkhlaqiBaatein.com',
       images: [
         {
-          url: `${BASE_URL}/logo.png`,
-          width: 512,
-          height: 512,
+          url: `${BASE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [`${BASE_URL}/logo.png`],
+      images: [`${BASE_URL}/og-image.png`],
     },
     alternates: buildHreflangAlternates({
       canonical: canonicalUrl,
@@ -252,19 +252,49 @@ export function buildDuroodMetadata(slug: string, lang: Language): Metadata {
 
   const canonicalUrl = `${BASE_URL}${getLocalizedDuroodPath(durood.slug, lang)}`;
 
-  const title =
-    lang === 'en'
-      ? `${durood.title.en} (${durood.title.ro}) — Arabic Text, Translation & Benefits`
-      : lang === 'ro'
-      ? `${durood.title.ro} with Urdu Translation & Fazilat | ${durood.title.ur}`
-      : `${durood.title.ur} مع اردو ترجمہ و فضیلت | ${durood.title.ro} in Urdu`;
+  const duroodTitleOverrides: Record<string, { ur: string; ro: string; en: string }> = {
+    'durood-e-jumma-khas': {
+      ur: 'جمعہ کا 80 مرتبہ درود شریف مکمل — اردو ترجمہ، فضیلت و PDF',
+      ro: 'Jumma Durood 80 Times Full — Arabic, Urdu Translation & PDF',
+      en: 'Jumma Durood 80 Times (Friday Salawat) — Arabic, English & PDF',
+    },
+    'durood-e-muqaddas': {
+      ur: 'درودِ مقدس مکمل — عربی متن، اردو ترجمہ، فضیلت اور فری PDF',
+      ro: 'Darood e Muqaddas Full — Arabic Text, Urdu Translation & PDF',
+      en: 'Durood-e-Muqaddas Full — Arabic Text, English Translation & PDF',
+    },
+    'salat-al-tanjina': {
+      ur: 'درودِ تنجینا مکمل — عربی، اردو ترجمہ، فضیلت اور فری PDF',
+      ro: 'Darood e Tanjeena Full — Arabic, Urdu Translation & Free PDF',
+      en: 'Salat al-Tanjina (Durood Tanjeena) Full — Arabic, English & PDF',
+    },
+    'durood-ghousia': {
+      ur: 'درودِ غوثیہ شریف مکمل — عربی متن، اردو ترجمہ و فری PDF',
+      ro: 'Darood e Ghousia Full — Arabic, Urdu Translation & Free PDF',
+      en: 'Durood-e-Ghousia Full — Arabic Text, English Translation & PDF',
+    },
+    'durood-e-khizri': {
+      ur: 'درودِ خضری مکمل — عربی، اردو ترجمہ، فضیلت اور فری PDF',
+      ro: 'Darood e Khizri Full — Arabic, Urdu Translation & Free PDF',
+      en: 'Durood-e-Khizri Full — Arabic Text, English Translation & PDF',
+    },
+  };
+
+  const customTitle = duroodTitleOverrides[durood.slug];
+  const title = customTitle
+    ? customTitle[lang]
+    : lang === 'en'
+    ? `${durood.title.en} Full — Arabic Text, Translation & PDF`
+    : lang === 'ro'
+    ? `${durood.title.ro} Full — Urdu Translation, Fazilat & PDF`
+    : `${durood.title.ur} مکمل — اردو ترجمہ، فضیلت اور فری PDF`;
 
   const description =
     lang === 'en'
-      ? `${durood.title.en} (${durood.title.ro}): Authenticated Arabic text, English translation, spiritual virtues, and interactive online Tasbeeh counter on AkhlaqiBaatein.com.`
+      ? `Read ${durood.title.en} (${durood.title.ro}) full Arabic text with English & Urdu translation, benefits, free A4 PDF download & live online Tasbeeh counter.`
       : lang === 'ro'
-      ? `${durood.title.ro} (${durood.title.ur}) — Mustanad Arabic Naskh text, Roman Urdu tarjuma, fazilat aur online circular tasbeeh counter.`
-      : `${durood.title.ur} (${durood.title.ro}) — مستند اعراب شدہ عربی متن، اردو ترجمہ، فضیلت و برکات اور آن لائن ڈیجیٹل سرکلر تسبیح کاؤنٹر کے ساتھ۔`;
+      ? `${durood.title.ro} full Arabic text, aasan Urdu/Roman tarjuma, fazilat, free printable PDF download aur online Tasbeeh counter ke sath parhein.`
+      : `${durood.title.ur} (${durood.title.ro}) مکمل اعراب شدہ عربی متن، اردو ترجمہ، فضیلت، فری A4 PDF ڈاؤن لوڈ اور آن لائن تسبیح کاؤنٹر کے ساتھ پڑھیں۔`;
 
   const keywords =
     lang === 'en'
@@ -310,18 +340,18 @@ export function buildDuroodMetadata(slug: string, lang: Language): Metadata {
       siteName: 'AkhlaqiBaatein.com',
       images: [
         {
-          url: `${BASE_URL}/logo.png`,
-          width: 512,
-          height: 512,
+          url: `${BASE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [`${BASE_URL}/logo.png`],
+      images: [`${BASE_URL}/og-image.png`],
     },
     alternates: buildHreflangAlternates({
       canonical: canonicalUrl,
@@ -345,17 +375,17 @@ export function buildNaatMetadata(slug: string, lang: Language): Metadata {
 
   const title =
     lang === 'en'
-      ? `${naat.title.en} (${naat.title.ro}) by ${naat.poet.en} — Complete Lyrics & Meaning`
+      ? `${naat.title.ro} Lyrics & Meaning — ${naat.poet.en}`
       : lang === 'ro'
-      ? `${naat.title.ro} (${naat.title.ur}) — Kalam ${naat.poet.ro} Lyrics & Tashreeh`
-      : `${naat.title.ur} مع اردو ترجمہ و تشریح | ${naat.title.ro} Kalam ${naat.poet.ro}`;
+      ? `${naat.title.ro} Full Lyrics & Tashreeh`
+      : `${naat.title.ur} — مکمل اشعار، لغت اور تشریح`;
 
   const description =
     lang === 'en'
-      ? `Classical prophetic devotional poetry: ${naat.title.en} by ${naat.poet.en} (${naat.sourceBook.en}). Complete verified verses, English translation, and poetic commentary.`
+      ? `Read full lyrics of ${naat.title.ro} by ${naat.poet.en} (${naat.sourceBook.en}) with verified Urdu verses, Roman transliteration, and English meaning.`
       : lang === 'ro'
-      ? `${naat.title.ro} — Kalam ${naat.poet.ro} (${naat.sourceBook.ro}). Mukammal ashaar, Roman Urdu tashreeh aur asan maani.`
-      : `${naat.title.ur} — کلام: ${naat.poet.ur} (${naat.sourceBook.ur})۔ مکمل مستند اشعار، فرہنگ و لغت، اور جامع روحانی تشریح۔`;
+      ? `${naat.title.ro} full Naat lyrics (${naat.poet.ro}) — mukammal ashaar, aasan Urdu o Roman tashreeh aur mushkil alfaaz ke maani.`
+      : `${naat.title.ur} (${naat.poet.ur}) — مکمل مستند اشعار، مشکل الفاظ کی فرہنگ اور دلنشین تشریح آن لائن پڑھیں۔`;
 
   const keywords =
     lang === 'en'
@@ -401,18 +431,18 @@ export function buildNaatMetadata(slug: string, lang: Language): Metadata {
       siteName: 'AkhlaqiBaatein.com',
       images: [
         {
-          url: `${BASE_URL}/logo.png`,
-          width: 512,
-          height: 512,
+          url: `${BASE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [`${BASE_URL}/logo.png`],
+      images: [`${BASE_URL}/og-image.png`],
     },
     alternates: buildHreflangAlternates({
       canonical: canonicalUrl,
@@ -434,19 +464,49 @@ export function buildDuaMetadata(slug: string, lang: Language): Metadata {
 
   const canonicalUrl = `${BASE_URL}${getLocalizedDuaPath(dua.slug, lang)}`;
 
-  const title =
-    lang === 'en'
-      ? `${dua.title.en} (${dua.title.ro}) — Arabic Text, Translation & Virtues`
-      : lang === 'ro'
-      ? `${dua.title.ro} with Urdu Translation & Fazilat | ${dua.title.ur}`
-      : `${dua.title.ur} مع اردو ترجمہ و فضیلت | ${dua.title.ro} in Urdu`;
+  const duaTitleOverrides: Record<string, { ur: string; ro: string; en: string }> = {
+    'sone-aur-uthne-ki-masnoon-dua': {
+      ur: 'سونے اور نیند سے اٹھنے کی مسنون دعا — عربی، ترجمہ و PDF',
+      ro: 'Sone Aur Uthne Ki Dua — Arabic Text, Urdu Tarjuma & PDF',
+      en: 'Dua Before Sleeping & Waking Up — Arabic, Translation & PDF',
+    },
+    'neend-na-aane-aur-be-khwabi-ki-dua': {
+      ur: 'نیند نہ آنے اور بے خوابی کی مسنون دعا — عربی، ترجمہ و PDF',
+      ro: 'Neend Na Aane Ki Dua — Arabic, Urdu Translation & Free PDF',
+      en: 'Dua for Insomnia & Peaceful Sleep — Arabic, English & PDF',
+    },
+    'nazar-e-bad-se-hifazat-ki-dua': {
+      ur: 'نظرِ بد سے حفاظت کی مسنون دعا — عربی، اردو ترجمہ و PDF',
+      ro: 'Nazar e Bad Se Hifazat Ki Dua — Arabic, Urdu Tarjuma & PDF',
+      en: 'Dua for Protection from Evil Eye (Nazar) — Arabic & PDF',
+    },
+    'bimari-aur-dard-se-shifa-ki-dua': {
+      ur: 'بیماری اور درد سے شفا کی مسنون دعا — عربی، ترجمہ و PDF',
+      ro: 'Bimari Se Shifa Ki Dua — Arabic, Urdu Translation & PDF',
+      en: 'Dua for Sick Person & Shifa (Healing) — Arabic, English & PDF',
+    },
+    'dua-e-qunoot': {
+      ur: 'دعائے قنوت (نمازِ وتر) مکمل — عربی، اردو ترجمہ و PDF',
+      ro: 'Dua e Qunoot Full — Arabic, Roman & Urdu Translation PDF',
+      en: 'Dua-e-Qunoot for Witr Prayer — Full Arabic, English & PDF',
+    },
+  };
+
+  const customDuaTitle = duaTitleOverrides[dua.slug];
+  const title = customDuaTitle
+    ? customDuaTitle[lang]
+    : lang === 'en'
+    ? `${dua.title.en} — Full Arabic, Translation & PDF`
+    : lang === 'ro'
+    ? `${dua.title.ro} — Arabic, Urdu Tarjuma & Free PDF`
+    : `${dua.title.ur} — مکمل عربی متن، اردو ترجمہ و PDF`;
 
   const description =
     lang === 'en'
-      ? `${dua.title.en} (${dua.title.ro}): Authenticated Quranic and Prophetic supplication with Arabic text, English translation, spiritual context, and digital Tasbeeh counter.`
+      ? `Read ${dua.title.en} (${dua.title.ro}) with full vowelized Arabic text, authentic reference, English & Urdu translation, free PDF & live Tasbeeh counter.`
       : lang === 'ro'
-      ? `${dua.title.ro} (${dua.title.ur}) — Masnoon dua Arabic text, Roman Urdu tarjuma, fazilat aur digital circular tasbeeh counter.`
-      : `${dua.title.ur} (${dua.title.ro}) — مسنون قرآنی و نبوی دعا مع اعراب شدہ عربی متن، اردو ترجمہ، فضیلت اور آن لائن ڈیجیٹل سرکلر تسبیح کاؤنٹر۔`;
+      ? `${dua.title.ro} full Arabic text, sahih hawala, aasan Urdu/Roman tarjuma, free printable PDF download aur online Tasbeeh counter ke sath parhein.`
+      : `${dua.title.ur} (${dua.title.ro}) مکمل اعراب شدہ عربی متن، مستند حوالہ، اردو ترجمہ، فری PDF ڈاؤن لوڈ اور آن لائن تسبیح کاؤنٹر کے ساتھ۔`;
 
   const keywords =
     lang === 'en'
@@ -492,18 +552,18 @@ export function buildDuaMetadata(slug: string, lang: Language): Metadata {
       siteName: 'AkhlaqiBaatein.com',
       images: [
         {
-          url: `${BASE_URL}/logo.png`,
-          width: 512,
-          height: 512,
+          url: `${BASE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
           alt: title,
         },
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [`${BASE_URL}/logo.png`],
+      images: [`${BASE_URL}/og-image.png`],
     },
     alternates: buildHreflangAlternates({
       canonical: canonicalUrl,
@@ -533,10 +593,10 @@ export function buildArticleMetadata(slug: string, lang: Language): Metadata {
 
   const title =
     lang === 'en'
-      ? `${article.titleEnglish || article.titleRoman} — Classical Moral Stories & Islamic Insights`
+      ? `${article.titleEnglish || article.titleRoman}`
       : lang === 'ro'
-      ? `${article.titleRoman} — Sabaq Aamoz Mazameen | ${article.titleUrdu}`
-      : `${article.titleUrdu} — ${article.titleRoman} | سبق آموز مضامین`;
+      ? `${article.titleRoman}`
+      : `${article.titleUrdu}`;
 
   const description =
     lang === 'en'
@@ -554,8 +614,9 @@ export function buildArticleMetadata(slug: string, lang: Language): Metadata {
       article.titleEnglish,
       article.category,
       ...article.tags,
-      'Hikayat-e-Rumi in Urdu',
-      'Masnavi Maulana Rumi',
+      ...(article.category === 'hikayat-e-rumi'
+        ? ['Hikayat-e-Rumi in Urdu', 'Masnavi Maulana Rumi']
+        : ['Authentic Hadith in Urdu', 'Islamic Teachings']),
       'Islamic Articles',
       'AkhlaqiBaatein.com',
     ],

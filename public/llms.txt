@@ -1,0 +1,42 @@
+# AkhlaqiBaatein.com — Authentic Islamic Ethics, Hadith, Durood, Duas & Islamic Tools
+
+> AkhlaqiBaatein.com is a trilingual (Urdu, Roman Urdu, and English) educational portal offering authenticated Prophetic Hadiths, daily Masnoon Duas, Durood-e-Pak with vowelized Arabic text and printable A4 PDFs, classical moral parables (Hikayat-e-Rumi), and free interactive Islamic calculators.
+
+Canonical Base URL: https://www.akhlaqibaatein.com
+Languages:
+- Urdu (Default): https://www.akhlaqibaatein.com/
+- Roman Urdu: https://www.akhlaqibaatein.com/roman
+- English: https://www.akhlaqibaatein.com/en
+
+## Primary Content Hubs
+- [Durood & Salawat Hub (34 Salawat with Arabic, Translations, PDF & Tasbeeh)](https://www.akhlaqibaatein.com/durood): Full texts of Durood-e-Ibrahimi, Salat al-Tanjina, Durood-e-Taj, Durood-e-Muqaddas, Jumma 80 Times Durood, Durood-e-Ghousia, Durood-e-Khizri, Durood-e-Shifa, Durood-e-Akbar, Durood-e-Lakhi, Hizb al-Bahr, Hizb al-Nasr, and Dalail al-Khayrat.
+- [Masnoon Duain Hub (21 Quranic & Prophetic Supplications)](https://www.akhlaqibaatein.com/duain): Ayat al-Kursi, Sayyid al-Istighfar, Dua-e-Qunoot, Manzil Shareef, Sleeping & Waking Duas, Dua for Insomnia, Protection from Evil Eye (Nazar-e-Bad), Dua for Healing (Shifa), Debt Relief & Rizq Duas, and Surah al-Kahf verses.
+- [Scholarly Articles & Hikayat-e-Rumi (62 Trilingual Articles)](https://www.akhlaqibaatein.com/articles): 40 original retellings from Maulana Rumi's Masnavi (Daftars 1–6), 14 topic-wise authentic Hadith guides (Bukhari, Muslim, Tirmidhi, Abu Dawud), Ashra Mubashra, and Azwaj-e-Mutahharat.
+- [Chahal Hadith (40 Authentic Short Hadiths Memorization Tracker)](https://www.akhlaqibaatein.com/chahal-hadith): 40 verified short Prophetic traditions with Arabic harakat, Urdu/Roman/English translations, practical lessons, and memorization tracker.
+- [Diwan-e-Naat Sharif](https://www.akhlaqibaatein.com/naat): Classical public-domain devotional Naats with Urdu/Roman lyrics, vocabulary (Farhang), and commentary.
+
+## Free Interactive Islamic Tools & Calculators
+- [Namaz Timings & Live Next Salah Countdown](https://www.akhlaqibaatein.com/tools/namaz-timings): Astronomical daily prayer times (Hanafi & Shafi'i) for Pakistan, India, UK, US, Canada, UAE, and Saudi Arabia.
+- [City-Wise Namaz Timings](https://www.akhlaqibaatein.com/tools/namaz-timings/lahore): Dedicated daily prayer timetables for Lahore, Karachi, Islamabad, Faisalabad, Multan, Delhi, Mumbai, London, Riyadh, Makkah, Dubai, and Toronto.
+- [Qaza Namaz Calculator](https://www.akhlaqibaatein.com/tools/qaza-namaz-calculator): Lifetime missed prayers tracker and daily catch-up planner.
+- [Zakat Calculator](https://www.akhlaqibaatein.com/tools/zakat-calculator): Multi-currency gold/silver nisab and net Zakatable wealth calculator.
+- [Hijri Date Converter & Islamic Events Countdown](https://www.akhlaqibaatein.com/tools/hijri-date-converter): Two-way Gregorian–Hijri converter with moon-sighting adjustment and Ramadan/Eid countdowns.
+- [99 Names of Allah (Asma-ul-Husna)](https://www.akhlaqibaatein.com/tools/asma-ul-husna): All 99 Names in Arabic Naskh with Urdu, Roman Urdu, and English meanings plus tap counter.
+- [Fidya, Kaffara & Sadqa-e-Fitr Calculator](https://www.akhlaqibaatein.com/tools/fidya-kaffara-calculator): Multi-currency Fitrana, missed fast Fidya, and Kaffara calculator.
+
+## Key Popular Pages
+- [Salat al-Tanjina (Durood Tanjeena)](https://www.akhlaqibaatein.com/durood/salat-al-tanjina)
+- [Durood-e-Muqaddas Full](https://www.akhlaqibaatein.com/durood/durood-e-muqaddas)
+- [Jumma Durood 80 Times](https://www.akhlaqibaatein.com/durood/durood-e-jumma-khas)
+- [Durood-e-Taj Full](https://www.akhlaqibaatein.com/durood/durood-e-taj)
+- [Sone Aur Uthne Ki Masnoon Dua](https://www.akhlaqibaatein.com/duain/sone-aur-uthne-ki-masnoon-dua)
+- [Nazar-e-Bad Se Hifazat Ki Dua](https://www.akhlaqibaatein.com/duain/nazar-e-bad-se-hifazat-ki-dua)
+- [Bimari Se Shifa Ki Dua](https://www.akhlaqibaatein.com/duain/bimari-aur-dard-se-shifa-ki-dua)
+- [Azwaj-e-Mutahharat (Mothers of the Believers)](https://www.akhlaqibaatein.com/articles/azwaj-e-mutahharat-ummahat-ul-momineen-ke-naam-aur-zikr)
+- [Ashra Mubashra (10 Companions Promised Jannah)](https://www.akhlaqibaatein.com/articles/ashra-mubashra-ke-naam-taaruf-aur-fazail)
+
+## Editorial Policy & Attribution
+- All Hadith guides cite primary canonical books (Sahih al-Bukhari, Sahih Muslim, Sunan al-Tirmidhi, Sunan Abi Dawud, Sunan Ibn Majah).
+- Non-sectarian, educational Islamic resource. For formal legal rulings (Fatwa), readers are advised to consult qualified local scholars.
+- Sitemap: https://www.akhlaqibaatein.com/sitemap.xml
+- Contact: info@akhlaqibaatein.com
